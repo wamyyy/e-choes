@@ -385,7 +385,7 @@ ${itemsText}
                   ? 'Orders marked as "Delivered" will be archived here to keep the active dashboard clean.' 
                   : 'Place an order on the storefront to see it here live!'}
               </p>
-              <a href="index.html" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs">
+              <a href="https://casachoes.vercel.app/" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs">
                 Open Storefront & Order &rarr;
               </a>
             </div>

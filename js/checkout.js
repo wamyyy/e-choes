@@ -101,6 +101,9 @@
     setStep('checkout');
     const first = $('checkout-firstname');
     if (first) setTimeout(() => first.focus({ preventScroll: true }), 380);
+    if (window.turnstile) {
+      try { window.turnstile.reset(); } catch (e) {}
+    }
   }
 
   function backToCart() {
@@ -193,6 +196,14 @@
     const form = $('checkout-form');
     if (!form) return;
 
+    // Retrieve Cloudflare Turnstile token from form or window.turnstile
+    const turnstileInput = form.querySelector('[name="cf-turnstile-response"]');
+    const turnstileToken = (turnstileInput && turnstileInput.value.trim()) || 
+                           (window.turnstile ? window.turnstile.getResponse() : '');
+
+    const turnstileErr = $('turnstile-error');
+    if (turnstileErr) turnstileErr.hidden = true;
+
     const data = {
       firstname: escapeHtml(form.firstname.value.trim()),
       lastname: escapeHtml(form.lastname.value.trim()),
@@ -200,12 +211,22 @@
       email: escapeHtml(form.email.value.trim()),
       street: escapeHtml(form.street?.value?.trim() || ''),
       apartment: escapeHtml(form.apartment?.value?.trim() || ''),
-      city: escapeHtml(form.city?.value?.trim() || 'Casablanca')
+      city: escapeHtml(form.city?.value?.trim() || 'Casablanca'),
+      'cf-turnstile-response': turnstileToken
     };
 
     if (!validate(data)) {
       const firstInvalid = form.querySelector('.invalid');
       if (firstInvalid) firstInvalid.focus({ preventScroll: true });
+      return;
+    }
+
+    // Check if security verification is completed
+    if (!turnstileToken) {
+      if (turnstileErr) {
+        turnstileErr.textContent = 'Veuillez valider la vérification de sécurité (Turnstile).';
+        turnstileErr.hidden = false;
+      }
       return;
     }
 
@@ -283,9 +304,55 @@
       }))
     };
 
-    // Strict Supabase write with error verification
-    let supabaseSuccess = false;
-    if (window.sbClient) {
+    // --- Back-End Cloudflare Turnstile Verification & Order Processing ---
+    const orderPayload = {
+      'cf-turnstile-response': data['cf-turnstile-response'],
+      order: adminOrder,
+      items: rawCart,
+      authUserId: authUserId
+    };
+
+    let serverProcessed = false;
+    try {
+      // 1. Try Vercel / Node serverless endpoint /api/create-order
+      let backendRes = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderPayload)
+      }).catch(() => null);
+
+      // 2. Fallback to PHP endpoint if PHP server is used
+      if (!backendRes || backendRes.status === 404) {
+        backendRes = await fetch('/api/create-order.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderPayload)
+        }).catch(() => null);
+      }
+
+      if (backendRes && backendRes.status !== 404) {
+        const result = await backendRes.json();
+        if (!result.success) {
+          console.warn('[Checkout] Le serveur a rejeté la commande / Turnstile:', result);
+          const turnstileErr = $('turnstile-error');
+          if (turnstileErr) {
+            turnstileErr.textContent = result.message || 'La vérification de sécurité a échoué. Veuillez réessayer.';
+            turnstileErr.hidden = false;
+          }
+          showOrderSubmissionError(data, cartTotal, rawCart, result.message || 'La vérification de sécurité a échoué. Veuillez réessayer.');
+          if (window.turnstile) {
+            try { window.turnstile.reset(); } catch (e) {}
+          }
+          return;
+        }
+        serverProcessed = true;
+      }
+    } catch (apiErr) {
+      console.warn('[Checkout] Erreur d\'appel API backend:', apiErr);
+    }
+
+    // Direct client-side Supabase write if running without serverless backend (e.g. static local file preview)
+    if (!serverProcessed && window.sbClient) {
       try {
         const { error: orderErr } = await window.sbClient
           .from('orders')
@@ -327,15 +394,11 @@
             console.warn('[Checkout] Supabase order_items error:', itemsErr);
           }
         }
-        supabaseSuccess = true;
       } catch (sbErr) {
         console.error('[Checkout] Supabase push fatal error:', sbErr);
         showOrderSubmissionError(data, cartTotal, rawCart, 'Problème de connexion au serveur.');
         return;
       }
-    } else {
-      // Offline fallback
-      supabaseSuccess = true;
     }
 
     // Save into local admin orders cache & customer account

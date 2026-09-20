@@ -33,6 +33,9 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
 
+  <!-- Cloudflare Turnstile Anti-Bot Verification API -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
   <style>
     /* Critical inline styles for immediate render */
     body { visibility: visible; }
@@ -1064,13 +1067,10 @@
               </div>
             </div>
 
-            <!-- Moroccan Cash on Delivery Guarantee Badge -->
-            <div class="morocco-cod-badge" style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:14px;padding:12px 14px;margin:14px 0;font-size:12px;color:#166534;display:flex;align-items:center;gap:10px;">
-              <span style="font-size:22px;">📦</span>
-              <div>
-                <strong style="display:block;font-size:13px;margin-bottom:2px;color:#14532D;">Paiement Cash à la Livraison (COD)</strong>
-                <span>Payez en espèces après essayage. Livraison express partout au Maroc en 24h à 48h.</span>
-              </div>
+            <!-- Cloudflare Turnstile Anti-Bot Verification Widget -->
+            <div class="checkout-turnstile-wrapper" style="margin:14px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:65px;">
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAE9_n9OOdFIO29-E" data-theme="light"></div>
+              <p class="checkout-error" id="turnstile-error" data-error-for="turnstile" style="margin-top:6px;font-size:12px;color:#DC2626;text-align:center;" hidden>Veuillez compléter la vérification de sécurité.</p>
             </div>
 
             <div class="checkout-summary" id="checkout-summary">
@@ -1095,10 +1095,6 @@
                 <polyline points="12 5 19 12 12 19"/>
               </svg>
             </button>
-
-            <a href="https://wa.me/212770220925?text=Salam%20CasaShoes%2C%20je%20souhaite%20commander%20une%20paire" target="_blank" rel="noopener" class="whatsapp-checkout-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#25D366;color:#fff;font-weight:700;padding:12px 16px;border-radius:14px;text-decoration:none;margin-top:10px;font-size:13px;box-shadow:0 4px 12px rgba(37,211,102,0.25);">
-              <span>💬 Commander directement via WhatsApp (07 70 22 09 25)</span>
-            </a>
           </form>
         </div>
       </div>
