@@ -313,16 +313,17 @@
     };
 
     let serverProcessed = false;
+    let backendMissing = false; // true only when no serverless backend exists (e.g. static local preview)
     try {
-      // 1. Try Vercel / Node serverless endpoint /api/create-order
+      // 1. Vercel / Node serverless endpoint /api/create-order
       let backendRes = await fetch('/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(orderPayload)
       }).catch(() => null);
 
-      // 2. Fallback to PHP endpoint if PHP server is used
-      if (!backendRes || backendRes.status === 404) {
+      // 2. Fallback to PHP endpoint if a PHP server is used
+      if (backendRes && backendRes.status === 404) {
         backendRes = await fetch('/api/create-order.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -330,16 +331,21 @@
         }).catch(() => null);
       }
 
-      if (backendRes && backendRes.status !== 404) {
-        const result = await backendRes.json();
-        if (!result.success) {
-          console.warn('[Checkout] Le serveur a rejeté la commande / Turnstile:', result);
+      if (!backendRes || backendRes.status === 404 || backendRes.status === 405) {
+        backendMissing = true;
+      } else {
+        let result = null;
+        try { result = await backendRes.json(); } catch (e) { result = null; }
+
+        if (!result || !result.success) {
+          const msg = (result && result.message) || 'La vérification de sécurité a échoué. Veuillez réessayer.';
+          console.warn('[Checkout] Le serveur a rejeté la commande:', backendRes.status, result);
           const turnstileErr = $('turnstile-error');
           if (turnstileErr) {
-            turnstileErr.textContent = result.message || 'La vérification de sécurité a échoué. Veuillez réessayer.';
+            turnstileErr.textContent = msg;
             turnstileErr.hidden = false;
           }
-          showOrderSubmissionError(data, cartTotal, rawCart, result.message || 'La vérification de sécurité a échoué. Veuillez réessayer.');
+          showOrderSubmissionError(data, cartTotal, rawCart, msg);
           if (window.turnstile) {
             try { window.turnstile.reset(); } catch (e) {}
           }
@@ -352,7 +358,7 @@
     }
 
     // Direct client-side Supabase write if running without serverless backend (e.g. static local file preview)
-    if (!serverProcessed && window.sbClient) {
+    if (!serverProcessed && backendMissing && window.sbClient) {
       try {
         const { error: orderErr } = await window.sbClient
           .from('orders')
