@@ -33,9 +33,6 @@
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Cloudflare Turnstile Anti-Bot Verification API -->
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-
   <style>
     /* Critical inline styles for immediate render */
     body { visibility: visible; }
@@ -1065,13 +1062,34 @@
                 </div>
                 <p class="checkout-error" data-error-for="city" hidden>Please select or type your city.</p>
               </div>
+
+              <!-- Honeypot: hidden from humans, bots fill it in -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="checkout-website">Website</label>
+                <input type="text" id="checkout-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <!-- Captcha (anti-bot) -->
+              <div class="checkout-field">
+                <div class="captcha-box" id="captcha-box">
+                  <div class="captcha-head">
+                    <span class="captcha-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/><polyline points="9 12 11 14 15 10"/></svg>
+                    </span>
+                    <span class="captcha-title">Vérification anti-robot</span>
+                    <button type="button" class="captcha-refresh" id="captcha-refresh" aria-label="Nouvelle question" title="Nouvelle question">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 1 1-2.1-9.4L23 10"/></svg>
+                    </button>
+                  </div>
+                  <div class="captcha-row">
+                    <span class="captcha-question" id="captcha-question" aria-live="polite">…</span>
+                    <input class="checkout-input captcha-input" type="text" inputmode="numeric" pattern="[0-9\-]*" id="checkout-captcha" name="captcha" placeholder="?" autocomplete="off" maxlength="3" aria-label="Réponse au calcul">
+                  </div>
+                </div>
+                <p class="checkout-error" id="captcha-error" data-error-for="captcha" hidden>Réponse incorrecte. Réessayez.</p>
+              </div>
             </div>
 
-            <!-- Cloudflare Turnstile Anti-Bot Verification Widget -->
-            <div class="checkout-turnstile-wrapper" style="margin:14px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:65px;">
-              <div class="cf-turnstile" data-sitekey="0x4AAAAAAFqGI7NmptAuU9Kj" data-theme="light"></div>
-              <p class="checkout-error" id="turnstile-error" data-error-for="turnstile" style="margin-top:6px;font-size:12px;color:#DC2626;text-align:center;" hidden>Veuillez compléter la vérification de sécurité.</p>
-            </div>
 
             <div class="checkout-summary" id="checkout-summary">
               <div class="checkout-summary-row">

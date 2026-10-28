@@ -4035,18 +4035,109 @@ body[data-theme="dark"] .promo-popup {
   color: var(--clr-dark);
 }
 
-.checkout-turnstile-wrapper {
-  margin: 14px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 65px;
-  width: 100%;
+/* --- Captcha & honeypot --- */
+.hp-field {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.checkout-turnstile-wrapper iframe {
-  max-width: 100%;
+.captcha-box {
+  margin-top: var(--space-md);
+  padding: 12px 14px;
+  background: var(--clr-gray-100, #f8f8f7);
+  border: 2px solid var(--clr-gray-200, #e8e7e3);
+  border-radius: var(--radius-sm);
+}
+
+.captcha-box.invalid {
+  border-color: #E4483C;
+}
+
+.captcha-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.captcha-badge {
+  display: inline-flex;
+  color: var(--clr-primary);
+}
+
+.captcha-title {
+  flex: 1;
+  font-size: 0.78rem;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  color: var(--clr-dark);
+}
+
+.captcha-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--clr-dark);
+  cursor: pointer;
+  transition: background var(--transition-fast), transform 0.4s ease;
+}
+
+.captcha-refresh:hover {
+  background: var(--clr-gray-200, #e8e7e3);
+  transform: rotate(180deg);
+}
+
+.captcha-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.captcha-question {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--clr-white);
+  border: 2px dashed var(--clr-gray-300, #d4d3ce);
+  font-size: 1.15rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--clr-dark);
+  user-select: none;
+  -webkit-user-select: none;
+  font-style: italic;
+  text-decoration: line-through;
+  text-decoration-color: rgba(228, 72, 60, 0.35);
+  text-decoration-thickness: 1px;
+}
+
+.captcha-input {
+  width: 84px;
+  flex: none;
+  text-align: center;
+  font-weight: var(--fw-bold);
+  font-size: 1.05rem;
+}
+
+body[data-theme="dark"] .captcha-box {
+  background: var(--clr-off-white);
+  border-color: var(--clr-gray-300);
+}
+
+body[data-theme="dark"] .captcha-question {
+  background: var(--clr-off-white);
+  color: var(--clr-text);
 }
 
 .checkout-submit-btn {

@@ -90,6 +90,38 @@
     sceneTimers = [];
   }
 
+  /* --- Captcha (math question) + honeypot --- */
+  let captchaAnswer = null;
+  let captchaShownAt = Date.now();
+
+  function genCaptcha() {
+    const rnd = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const ops = ['+', '-', '×'];
+    const op = ops[rnd(0, ops.length - 1)];
+    let a, b;
+    if (op === '×') { a = rnd(2, 9); b = rnd(2, 9); captchaAnswer = a * b; }
+    else if (op === '-') { a = rnd(6, 20); b = rnd(1, a - 1); captchaAnswer = a - b; }
+    else { a = rnd(2, 15); b = rnd(2, 15); captchaAnswer = a + b; }
+
+    const q = $('captcha-question');
+    if (q) q.textContent = a + ' ' + op + ' ' + b + ' = ?';
+    const input = $('checkout-captcha');
+    if (input) { input.value = ''; input.classList.remove('invalid'); }
+    const box = $('captcha-box');
+    if (box) box.classList.remove('invalid');
+    const err = $('captcha-error');
+    if (err) err.hidden = true;
+  }
+
+  function captchaFailed(msg) {
+    const err = $('captcha-error');
+    if (err) { err.textContent = msg; err.hidden = false; }
+    const box = $('captcha-box');
+    if (box) box.classList.add('invalid');
+    const input = $('checkout-captcha');
+    if (input) input.focus({ preventScroll: false });
+  }
+
   /* --- Step: Cart -> Checkout --- */
   function goToCheckout() {
     const cartApi = window.NEXSOLE && window.NEXSOLE.cart;
@@ -98,12 +130,11 @@
       return;
     }
     fillSummary();
+    genCaptcha();
+    captchaShownAt = Date.now();
     setStep('checkout');
     const first = $('checkout-firstname');
     if (first) setTimeout(() => first.focus({ preventScroll: true }), 380);
-    if (window.turnstile) {
-      try { window.turnstile.reset(); } catch (e) {}
-    }
   }
 
   function backToCart() {
@@ -196,14 +227,6 @@
     const form = $('checkout-form');
     if (!form) return;
 
-    // Retrieve Cloudflare Turnstile token from form or window.turnstile
-    const turnstileInput = form.querySelector('[name="cf-turnstile-response"]');
-    const turnstileToken = (turnstileInput && turnstileInput.value.trim()) || 
-                           (window.turnstile ? window.turnstile.getResponse() : '');
-
-    const turnstileErr = $('turnstile-error');
-    if (turnstileErr) turnstileErr.hidden = true;
-
     const data = {
       firstname: escapeHtml(form.firstname.value.trim()),
       lastname: escapeHtml(form.lastname.value.trim()),
@@ -211,8 +234,7 @@
       email: escapeHtml(form.email.value.trim()),
       street: escapeHtml(form.street?.value?.trim() || ''),
       apartment: escapeHtml(form.apartment?.value?.trim() || ''),
-      city: escapeHtml(form.city?.value?.trim() || 'Casablanca'),
-      'cf-turnstile-response': turnstileToken
+      city: escapeHtml(form.city?.value?.trim() || 'Casablanca')
     };
 
     if (!validate(data)) {
@@ -221,12 +243,31 @@
       return;
     }
 
-    // Check if security verification is completed
-    if (!turnstileToken) {
-      if (turnstileErr) {
-        turnstileErr.textContent = 'Veuillez valider la vérification de sécurité (Turnstile).';
-        turnstileErr.hidden = false;
-      }
+    // Honeypot: real users never see/fill this field
+    const honeypot = form.querySelector('[name="website"]');
+    if (honeypot && honeypot.value.trim() !== '') {
+      return;
+    }
+
+    // Captcha check
+    const captchaInput = $('checkout-captcha');
+    const given = captchaInput ? captchaInput.value.trim() : '';
+    if (!given) {
+      captchaFailed('Veuillez résoudre le calcul de vérification.');
+      return;
+    }
+    if (Number(given) !== captchaAnswer) {
+      captchaFailed('Réponse incorrecte. Une nouvelle question a été générée.');
+      genCaptcha();
+      const err = $('captcha-error');
+      if (err) err.hidden = false;
+      const box = $('captcha-box');
+      if (box) box.classList.add('invalid');
+      return;
+    }
+    // Bots submit instantly
+    if (Date.now() - captchaShownAt < 2500) {
+      captchaFailed('Veuillez patienter une seconde puis réessayer.');
       return;
     }
 
@@ -304,61 +345,8 @@
       }))
     };
 
-    // --- Back-End Cloudflare Turnstile Verification & Order Processing ---
-    const orderPayload = {
-      'cf-turnstile-response': data['cf-turnstile-response'],
-      order: adminOrder,
-      items: rawCart,
-      authUserId: authUserId
-    };
-
-    let serverProcessed = false;
-    let backendMissing = false; // true only when no serverless backend exists (e.g. static local preview)
-    try {
-      // 1. Vercel / Node serverless endpoint /api/create-order
-      let backendRes = await fetch('/api/create-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(orderPayload)
-      }).catch(() => null);
-
-      // 2. Fallback to PHP endpoint if a PHP server is used
-      if (backendRes && backendRes.status === 404) {
-        backendRes = await fetch('/api/create-order.php', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(orderPayload)
-        }).catch(() => null);
-      }
-
-      if (!backendRes || backendRes.status === 404 || backendRes.status === 405) {
-        backendMissing = true;
-      } else {
-        let result = null;
-        try { result = await backendRes.json(); } catch (e) { result = null; }
-
-        if (!result || !result.success) {
-          const msg = (result && result.message) || 'La vérification de sécurité a échoué. Veuillez réessayer.';
-          console.warn('[Checkout] Le serveur a rejeté la commande:', backendRes.status, result);
-          const turnstileErr = $('turnstile-error');
-          if (turnstileErr) {
-            turnstileErr.textContent = msg;
-            turnstileErr.hidden = false;
-          }
-          showOrderSubmissionError(data, cartTotal, rawCart, msg);
-          if (window.turnstile) {
-            try { window.turnstile.reset(); } catch (e) {}
-          }
-          return;
-        }
-        serverProcessed = true;
-      }
-    } catch (apiErr) {
-      console.warn('[Checkout] Erreur d\'appel API backend:', apiErr);
-    }
-
-    // Direct client-side Supabase write if running without serverless backend (e.g. static local file preview)
-    if (!serverProcessed && backendMissing && window.sbClient) {
+    // Save the order directly to Supabase (the admin panel reads it from there in realtime)
+    if (window.sbClient) {
       try {
         const { error: orderErr } = await window.sbClient
           .from('orders')
@@ -527,6 +515,7 @@
     const form = $('checkout-form');
     if (form) form.reset();
     FIELDS.forEach(clearError);
+    genCaptcha();
   }
 
   const CITIES_LIST = [
@@ -673,6 +662,12 @@
     $('checkout-back-btn')?.addEventListener('click', backToCart);
     $('checkout-form')?.addEventListener('submit', handleSubmit);
     $('confirm-continue-btn')?.addEventListener('click', finishAndClose);
+    $('captcha-refresh')?.addEventListener('click', genCaptcha);
+    $('checkout-captcha')?.addEventListener('input', () => {
+      const err = $('captcha-error'); if (err) err.hidden = true;
+      const box = $('captcha-box'); if (box) box.classList.remove('invalid');
+    });
+    genCaptcha();
 
     FIELDS.forEach(name => {
       $(`checkout-${name}`)?.addEventListener('input', () => clearError(name));
