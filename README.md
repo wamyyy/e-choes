@@ -69,4 +69,4 @@ The anon key is meant to be public, but never put a `service_role` key in this r
  
 On Vercel, import the repository, choose the **Other** preset and leave the build command empty. Vercel serves the static files and provides the HTTPS that the service worker needs.
  
-##By Ayoub EL WAMY##
+# By Ayoub EL WAMY
