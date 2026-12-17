@@ -1,19 +1,19 @@
-/* ===================================================
-   Dark-mode product photo treatment
-   Product photos are shot on a plain light studio
-   backdrop. In dark mode we flood-fill that flat
-   backdrop to transparent (starting from the image
-   corners/edges) so the dark theme's card background
-   shows through behind the shoe instead of a light box.
-   Result is cached per source image so it only runs once.
-   =================================================== */
+
+
+
+
+
+
+
+
+
 (function () {
   'use strict';
 
-  const MAX_DIM = 460;      // cap canvas size for performance
-  const TOLERANCE = 10;     // per-channel color match tolerance (kept tight so
-                             // pale/white shoe leather isn't mistaken for backdrop)
-  const cache = new Map();  // originalSrc -> processed dataURL ('' if processing failed)
+  const MAX_DIM = 460;      
+  const TOLERANCE = 10;     
+                             
+  const cache = new Map();  
 
   function averageCorners(data, w, h) {
     const pts = [[0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1]];
@@ -53,7 +53,7 @@
     while (stack.length) {
       const idx = stack.pop();
       const x = idx % w, y = (idx / w) | 0;
-      data[idx * 4 + 3] = 0; // clear alpha
+      data[idx * 4 + 3] = 0; 
 
       const neighbors = [];
       if (x > 0) neighbors.push(idx - 1);
@@ -134,9 +134,9 @@
     });
   }
 
-  // Product cards and the quick-view modal render their <img> tags
-  // dynamically (category filters, "open product"). Watch for new ones
-  // and treat them automatically whenever dark mode is active.
+  
+  
+  
   const observer = new MutationObserver((mutations) => {
     if (document.body.getAttribute('data-theme') !== 'dark') return;
     for (const m of mutations) {

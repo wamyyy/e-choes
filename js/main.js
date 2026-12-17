@@ -1,13 +1,13 @@
-/* =====================================================
-   CasaShoes — Main JavaScript
-   ===================================================== */
+
+
+
 
 (function () {
   'use strict';
 
-  /* ===================================================
-     LOADING SCREEN
-     =================================================== */
+  
+
+
   function initLoadingScreen() {
     const screen = document.getElementById('loading-screen');
     if (!screen) return;
@@ -16,9 +16,9 @@
     });
   }
 
-  /* ===================================================
-     NAVIGATION
-     =================================================== */
+  
+
+
   function initNavigation() {
     const header    = document.getElementById('site-header');
     const hamburger = document.querySelector('.hamburger');
@@ -27,7 +27,7 @@
 
     if (!header) return;
 
-    // Scroll behavior
+    
     let lastScroll = 0;
     window.addEventListener('scroll', () => {
       const scrollY = window.scrollY;
@@ -35,7 +35,7 @@
       lastScroll = scrollY;
     }, { passive: true });
 
-    // Hamburger toggle
+    
     if (hamburger && mobileMenu) {
       hamburger.addEventListener('click', () => {
         const isOpen = hamburger.classList.toggle('open');
@@ -43,7 +43,7 @@
         document.body.style.overflow = isOpen ? 'hidden' : '';
       });
 
-      // Close on link click
+      
       mobileLinks.forEach(link => {
         link.addEventListener('click', () => {
           hamburger.classList.remove('open');
@@ -53,7 +53,7 @@
       });
     }
 
-    // Active nav link based on scroll
+    
     const navLinks = document.querySelectorAll('.nav-links .nav-link[href^="#"]');
     let preferredCategoryLink = 'Men';
 
@@ -74,7 +74,7 @@
       const scrollY = window.scrollY;
       const scrollPos = scrollY + headerHeight + 80;
 
-      // Special case: Top of page
+      
       if (scrollY < 200) {
         navLinks.forEach(link => {
           link.classList.toggle('active', link.getAttribute('href') === '#hero');
@@ -82,7 +82,7 @@
         return;
       }
 
-      // Special case: Near bottom of page -> footer / about us
+      
       if ((window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 80)) {
         navLinks.forEach(link => {
           link.classList.toggle('active', link.getAttribute('href') === '#site-footer' || link.getAttribute('href') === '#editorial');
@@ -126,7 +126,7 @@
 
     window.addEventListener('scroll', updateActiveNav, { passive: true });
 
-    // Interactive brand cards filter
+    
     document.querySelectorAll('.brand-item').forEach(item => {
       const name = item.querySelector('.brand-name')?.textContent.trim().toLowerCase();
       if (name === 'nike' || name === 'adidas') {
@@ -147,9 +147,9 @@
     });
   }
 
-  /* ===================================================
-     SEARCH
-     =================================================== */
+  
+
+
   function initSearch() {
     const overlay      = document.querySelector('.search-overlay');
     const input        = document.getElementById('search-input');
@@ -162,8 +162,8 @@
 
     function openSearch() {
       overlay.classList.add('open');
-      // Hide the persistent mobile search bar while the overlay is open,
-      // so only one search box is ever visible at a time.
+      
+      
       heroTrigger?.classList.add('is-hidden-while-searching');
       document.body.style.overflow = 'hidden';
       setTimeout(() => input.focus(), 100);
@@ -189,7 +189,7 @@
       if (e.key === 'Escape' && overlay.classList.contains('open')) closeSearch();
     });
 
-    // Search logic
+    
     let searchTimeout;
     input.addEventListener('input', () => {
       clearTimeout(searchTimeout);
@@ -244,12 +244,12 @@
     }
   }
 
-  /* ===================================================
-     ACCOUNT MODAL (Sign In / Sign Up)
-     =================================================== */
-  /* ===================================================
-     USER ACCOUNT & DASHBOARD
-     =================================================== */
+  
+
+
+  
+
+
   function initAccountModal() {
     const overlay       = document.querySelector('.account-overlay');
     const box           = document.getElementById('account-box');
@@ -258,7 +258,7 @@
     const authView      = document.getElementById('account-auth-view');
     const dashView      = document.getElementById('account-dash-view');
 
-    // Auth elements
+    
     const tabLogin      = document.getElementById('account-tab-login');
     const tabSignup     = document.getElementById('account-tab-signup');
     const form          = document.getElementById('account-form');
@@ -270,7 +270,7 @@
     const passwordError = document.getElementById('account-password-error');
     const googleBtn     = document.getElementById('account-google-btn');
 
-    // Dash elements
+    
     const dashAvatar    = document.getElementById('dash-avatar');
     const dashUsername  = document.getElementById('dash-username');
     const dashEmail     = document.getElementById('dash-email');
@@ -288,7 +288,7 @@
 
     if (!overlay || !userBtn) return;
 
-    // --- Accounts State in LocalStorage & Supabase ---
+    
     const ACCOUNTS_KEY = 'casashoes_accounts';
     const SESSION_KEY  = 'casashoes_logged_user';
     const ORDERS_KEY   = 'casashoes_user_orders';
@@ -296,11 +296,11 @@
     let currentSupabaseUser = null;
     let ordersRealtimeChannel = null;
 
-    // --- Live sync: subscribe to admin order-status changes for this customer ---
-    // When the admin marks an order Confirmed / Shipped / Delivered on the admin
-    // dashboard, Supabase fires a postgres_changes UPDATE event here so the
-    // customer's own "My Orders" panel refreshes instantly, without needing to
-    // close/reopen the account window or reload the page.
+    
+    
+    
+    
+    
     function subscribeToOrderUpdates() {
       if (!window.sbClient || !currentSupabaseUser) return;
       unsubscribeFromOrderUpdates();
@@ -320,11 +320,11 @@
               const newStatus = (payload.new?.status || '').toLowerCase();
               const oldStatus = (payload.old?.status || '').toLowerCase();
 
-              // Always keep the cached order list fresh in the background.
+              
               renderOrders();
 
-              // Only interrupt the shopper with a toast if the status actually
-              // changed and they aren't mid-typing in some other part of the UI.
+              
+              
               if (newStatus && newStatus !== oldStatus && window.NEXSOLE?.cart?.showToast) {
                 const orderLabel = '#' + String(payload.new.id).replace(/^CS-/, '');
                 const messages = {
@@ -352,7 +352,7 @@
       }
     }
 
-    // Check active Supabase session on initialization
+    
     if (window.sbClient) {
       window.sbClient.auth.getUser().then(({ data }) => {
         if (data && data.user) {
@@ -401,7 +401,7 @@
     }
 
     async function getOrders() {
-      // 1. Fetch authenticated user's orders from Supabase if logged in
+      
       if (window.sbClient && currentSupabaseUser) {
         try {
           const { data: dbOrders, error } = await window.sbClient
@@ -414,9 +414,9 @@
             const formatted = dbOrders.map(o => ({
               id: o.id,
               date: new Date(o.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-              // Keep the real status the admin set (pending / confirmed / shipped /
-              // delivered / cancelled) instead of collapsing it to just two states,
-              // so the tracker below can show exactly what stage the order is at.
+              
+              
+              
               status: (o.status || 'pending').toLowerCase(),
               total: Number(o.total_amount || 0),
               address: o.customer_address,
@@ -437,7 +437,7 @@
         }
       }
 
-      // 2. Fallback to LocalStorage orders
+      
       try {
         const stored = JSON.parse(localStorage.getItem(ORDERS_KEY));
         if (stored && Array.isArray(stored)) return stored;
@@ -525,7 +525,7 @@
       passwordError.hidden = true;
     }
 
-    // --- Render Orders ---
+    
     async function renderOrders() {
       if (!ordersList) return;
       const orders = await getOrders();
@@ -544,9 +544,9 @@
         return;
       }
 
-      // Map the real admin-driven status onto the 4-step tracker + status pill.
-      // stage: 1 = just placed, 2 = confirmed & being packed, 3 = shipped/out
-      // for delivery, 4 = delivered. Cancelled is handled as its own case.
+      
+      
+      
       function getOrderTrackingInfo(status) {
         const s = (status || 'pending').toLowerCase();
         if (s === 'cancelled') {
@@ -671,7 +671,7 @@
       });
     }
 
-    // --- Render Favorites ---
+    
     function renderFavorites() {
       if (!favoritesList) return;
       const products = window.NEXSOLE?.PRODUCTS || [];
@@ -725,7 +725,7 @@
       });
     }
 
-    // --- Dashboard Tabs Navigation ---
+    
     function switchDashTab(tabName) {
       dashTabs.forEach(tab => {
         tab.classList.toggle('active', tab.dataset.dashTab === tabName);
@@ -834,7 +834,7 @@
         return;
       }
 
-      // Sign In mode
+      
       if (window.sbClient) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Signing in...';
@@ -979,9 +979,9 @@
     };
   }
 
-  /* ===================================================
-     PRODUCT GRID
-     =================================================== */
+  
+
+
   function initProductGrid() {
     const gridEl         = document.querySelector('.product-grid');
     const catBtns        = document.querySelectorAll('.category-btn');
@@ -991,10 +991,10 @@
 
     const products       = window.NEXSOLE?.PRODUCTS || [];
     let activeCategory   = 'all';
-    let showingAll       = true; // Show all curated shoes in collection
+    let showingAll       = true; 
     const INITIAL_LIMIT  = 12;
 
-    // Compute dynamic category counts
+    
     catBtns.forEach(btn => {
       const cat = btn.dataset.category;
       const countEl = btn.querySelector('.category-count');
@@ -1020,7 +1020,7 @@
       const filtered = getFilteredProducts(category);
       const itemsToRender = showingAll ? filtered : filtered.slice(0, INITIAL_LIMIT);
 
-      // Handle Load More button visibility and text
+      
       if (loadMoreCont && loadMoreBtn) {
         if (!showingAll && filtered.length > INITIAL_LIMIT) {
           const remaining = filtered.length - INITIAL_LIMIT;
@@ -1031,7 +1031,7 @@
         }
       }
 
-      // Fade out existing cards
+      
       const existing = gridEl.querySelectorAll('.product-card');
       existing.forEach(el => el.classList.add('hiding'));
 
@@ -1052,7 +1052,7 @@
       });
     }
 
-    // Load More click event
+    
     if (loadMoreBtn) {
       loadMoreBtn.addEventListener('click', () => {
         showingAll = true;
@@ -1060,12 +1060,12 @@
       });
     }
 
-    // Category click event
+    
     const categoryNavEl = document.querySelector('.category-nav');
     const mobileToggleBtn = document.getElementById('category-mobile-toggle');
     const mobileToggleLabel = document.getElementById('category-mobile-toggle-label');
 
-    // Hamburger toggle opens/closes the dropdown list on mobile
+    
     if (mobileToggleBtn && categoryNavEl) {
       mobileToggleBtn.addEventListener('click', () => {
         const nowOpen = categoryNavEl.classList.toggle('open');
@@ -1093,7 +1093,7 @@
       });
     });
 
-    // Close the mobile dropdown when tapping outside of it
+    
     document.addEventListener('click', (e) => {
       if (categoryNavEl && categoryNavEl.classList.contains('open') &&
           !categoryNavEl.contains(e.target) && !(mobileToggleBtn && mobileToggleBtn.contains(e.target))) {
@@ -1102,7 +1102,7 @@
       }
     });
 
-    // Initial render
+    
     renderGrid(activeCategory);
   }
 
@@ -1192,9 +1192,9 @@
     });
   }
 
-  /* ===================================================
-     PREMIUM PRODUCT QUICK-VIEW MODAL & GALLERY
-     =================================================== */
+  
+
+
   const ALL_STANDARD_SIZES = ["39", "40", "41", "42", "43", "44"];
 
   let currentModalProduct = null;
@@ -1231,7 +1231,7 @@
     if (!lightbox) return;
     lightbox.classList.remove('open');
     lightboxState.isOpen = false;
-    // If modal is still open, keep scroll locked, else restore
+    
     const overlay = document.querySelector('.modal-overlay');
     if (!overlay || !overlay.classList.contains('open')) {
       document.body.style.overflow = '';
@@ -1288,7 +1288,7 @@
 
     const isFav = window.NEXSOLE?.cart?.isFavorite(product.id) ?? false;
 
-    // Sibling variants of the same model line
+    
     const allProducts = window.NEXSOLE?.PRODUCTS || [];
     const siblingVariants = allProducts.filter(p =>
       p.model && product.model &&
@@ -1297,7 +1297,7 @@
       p.brand.toLowerCase() === product.brand.toLowerCase()
     );
 
-    // Color selector HTML
+    
     let colorSelectorHtml = '';
     if (siblingVariants.length > 1) {
       const swatches = siblingVariants.map(variant => {
@@ -1344,7 +1344,7 @@
       `;
     }
 
-    // Sizes grid HTML
+    
     const availableSizes = product.sizes || ["39", "40", "41", "42", "43", "44"];
     let defaultSelectedSize = availableSizes[0] || "40";
 
@@ -1367,7 +1367,7 @@
       }
     }).join('');
 
-    // Thumbnails HTML
+    
     const thumbnailsHtml = galleryImages.map((imgSrc, idx) => `
       <button class="modal-thumb-btn ${idx === 0 ? 'active' : ''}" data-index="${idx}" aria-label="Photo ${idx + 1} of ${galleryImages.length}">
         ${window.NEXSOLE.imageOptim.buildPicture(imgSrc, `${product.name} angle ${idx + 1}`, { imgClass: 'modal-thumb-img', eager: idx === 0 })}
@@ -1375,9 +1375,9 @@
     `).join('');
 
     modal.querySelector('.product-modal-inner').innerHTML = `
-      <!-- LEFT SIDE: Gallery -->
+      
       <div class="product-modal-img-side">
-        <!-- Close Button -->
+        
         <button class="modal-close" aria-label="Close product view">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1386,11 +1386,11 @@
         </button>
 
         <div class="modal-gallery-wrapper">
-          <!-- Main Stage Image Container -->
+          
           <div class="modal-main-img-container" id="modal-main-img-wrapper" role="button" tabindex="0" title="Click to view fullscreen">
             <img class="product-modal-img" id="modal-main-img" src="${window.NEXSOLE.imageOptim.bestSrc(galleryImages[0])}" alt="${product.name}" decoding="async" fetchpriority="high">
             
-            <!-- Zoom Hint Badge -->
+            
             <div class="modal-zoom-badge" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -1401,10 +1401,10 @@
               <span>Click to zoom</span>
             </div>
 
-            <!-- Authentic / Badge pill -->
+            
             ${product.badge ? `<div class="modal-badge-tag">${product.badge}</div>` : ''}
 
-            <!-- Prev / Next navigation arrows -->
+            
             ${galleryImages.length > 1 ? `
               <button class="modal-gallery-nav prev" id="modal-prev-btn" aria-label="Previous photo">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1418,13 +1418,13 @@
               </button>
             ` : ''}
 
-            <!-- Photo Counter -->
+            
             <div class="modal-photo-counter" id="modal-photo-counter">
               1 / ${galleryImages.length}
             </div>
           </div>
 
-          <!-- Thumbnails Strip -->
+          
           ${galleryImages.length > 1 ? `
             <div class="modal-thumbnails-container" id="modal-thumbnails" role="tablist" aria-label="Shoe photo angles">
               ${thumbnailsHtml}
@@ -1433,9 +1433,9 @@
         </div>
       </div>
 
-      <!-- RIGHT SIDE: Product Details & Purchase Form -->
+      
       <div class="product-modal-info">
-        <!-- Top Bar: Brand, Rating & Favorite -->
+        
         <div class="modal-header-top">
           <div class="modal-brand-rating">
             <span class="modal-brand-tag">${product.brand || 'Sneakers'}</span>
@@ -1451,11 +1451,11 @@
           </button>
         </div>
 
-        <!-- Product Name & Colorway -->
+        
         <h2 class="modal-product-name">${product.name}</h2>
         ${product.colorway ? `<div class="modal-colorway-label">${product.colorway}</div>` : ''}
 
-        <!-- Price & Stock Row -->
+        
         <div class="modal-price-stock-row">
           <div class="modal-price-wrapper">
             <span class="modal-current-price">${product.price.toFixed(2)} DH</span>
@@ -1468,10 +1468,10 @@
           </div>
         </div>
 
-        <!-- Color Selection -->
+        
         ${colorSelectorHtml}
 
-        <!-- Size Selection -->
+        
         <div class="modal-selector-block" id="modal-size-block">
           <div class="modal-selector-header">
             <div class="modal-size-title-wrap">
@@ -1488,7 +1488,7 @@
           <div class="modal-sizes-grid" id="modal-sizes-grid">
             ${sizesHtml}
           </div>
-          <!-- Inline Validation Error -->
+          
           <div class="modal-size-error" id="modal-size-error" style="display: none;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <circle cx="12" cy="12" r="10"></circle>
@@ -1499,7 +1499,7 @@
           </div>
         </div>
 
-        <!-- Quantity & Purchase Row -->
+        
         <div class="modal-purchase-row">
           <div class="modal-qty-container">
             <span class="modal-label-small">Qty</span>
@@ -1525,13 +1525,13 @@
           </div>
         </div>
 
-        <!-- Short Description -->
+        
         <p class="modal-desc-preview">${product.description}</p>
 
-        <!-- Divider -->
+        
         <div class="modal-divider"></div>
 
-        <!-- Trust Badges Bar -->
+        
         <div class="modal-trust-bar">
           <div class="modal-trust-pill">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -1547,9 +1547,9 @@
           </div>
         </div>
 
-        <!-- Accordion Details Sections -->
+        
         <div class="modal-accordions">
-          <!-- Accordion 1: Description -->
+          
           <div class="modal-accordion-item">
             <button class="modal-accordion-header" aria-expanded="false">
               <span>Description & Craftsmanship</span>
@@ -1563,7 +1563,7 @@
             </div>
           </div>
 
-          <!-- Accordion 2: Details & Specs -->
+          
           <div class="modal-accordion-item">
             <button class="modal-accordion-header" aria-expanded="false">
               <span>Details & Specifications</span>
@@ -1585,7 +1585,7 @@
             </div>
           </div>
 
-          <!-- Accordion 3: Size & Fit Guide -->
+          
           <div class="modal-accordion-item" id="accordion-size-guide">
             <button class="modal-accordion-header" aria-expanded="false">
               <span>Size & Fit Guide</span>
@@ -1625,12 +1625,12 @@
             </div>
           </div>
 
-          <!-- Accordion 4: Shipping & Returns removed per request -->
+          
         </div>
       </div>
     `;
 
-    // Bind Gallery Navigation
+    
     const mainImgEl     = modal.querySelector('#modal-main-img');
     const mainImgWrap   = modal.querySelector('#modal-main-img-wrapper');
     const counterEl     = modal.querySelector('#modal-photo-counter');
@@ -1684,12 +1684,12 @@
       });
     });
 
-    // Main image click -> Lightbox
+    
     mainImgWrap?.addEventListener('click', () => {
       openLightbox(galleryImages, currentModalGallery.currentIndex);
     });
 
-    // Size Selection Logic
+    
     let selectedSize = defaultSelectedSize;
     const sizeTextEl = modal.querySelector('#modal-selected-size-text');
     const sizeErrorEl = modal.querySelector('#modal-size-error');
@@ -1706,7 +1706,7 @@
       });
     });
 
-    // Size Guide Trigger Button
+    
     const sizeGuideBtn = modal.querySelector('#modal-size-guide-trigger');
     const sizeGuideAcc = modal.querySelector('#accordion-size-guide');
     sizeGuideBtn?.addEventListener('click', () => {
@@ -1724,7 +1724,7 @@
       }
     });
 
-    // Sibling Variant Color Swatches Click
+    
     modal.querySelectorAll('.modal-colorway-swatch').forEach(swatch => {
       swatch.addEventListener('click', () => {
         const vId = parseInt(swatch.dataset.variantId);
@@ -1735,7 +1735,7 @@
       });
     });
 
-    // Modal Color Dots (for single shoe palette)
+    
     modal.querySelectorAll('.modal-color-dot').forEach(dot => {
       dot.addEventListener('click', () => {
         modal.querySelectorAll('.modal-color-dot').forEach(d => d.classList.remove('selected'));
@@ -1743,7 +1743,7 @@
       });
     });
 
-    // Quantity Stepper
+    
     let qty = 1;
     const MAX_STOCK = 10;
     const qtyEl  = modal.querySelector('#modal-qty-value');
@@ -1786,7 +1786,7 @@
       }
     });
 
-    // Add to Cart Logic with Validation and Feedback
+    
     const addCartBtn = modal.querySelector('#modal-add-cart');
     addCartBtn?.addEventListener('click', () => {
       if (!selectedSize) {
@@ -1799,7 +1799,7 @@
         return;
       }
 
-      // Valid size -> Add to Cart
+      
       addCartBtn.disabled = true;
       const originalHtml = addCartBtn.innerHTML;
       addCartBtn.classList.add('success-state');
@@ -1823,7 +1823,7 @@
       }, 750);
     });
 
-    // Favorite Toggle
+    
     modal.querySelector('.modal-fav-btn')?.addEventListener('click', e => {
       window.NEXSOLE?.cart?.toggleFavorite(product);
       const btn = e.currentTarget;
@@ -1834,14 +1834,14 @@
       setTimeout(() => btn.style.transform = '', 200);
     });
 
-    // Accordions Toggle Logic
+    
     modal.querySelectorAll('.modal-accordion-header').forEach(header => {
       header.addEventListener('click', () => {
         const body = header.nextElementSibling;
         const icon = header.querySelector('.accordion-icon');
         const isExpanded = header.getAttribute('aria-expanded') === 'true';
 
-        // Close other accordions for clean single accordion view
+        
         modal.querySelectorAll('.modal-accordion-header').forEach(h => {
           if (h !== header) {
             h.setAttribute('aria-expanded', 'false');
@@ -1863,7 +1863,7 @@
       });
     });
 
-    // Close Button
+    
     modal.querySelector('.modal-close')?.addEventListener('click', closeProductModal);
 
     overlay.classList.add('open');
@@ -1878,9 +1878,9 @@
     }
   }
 
-  /* ===================================================
-     BEST COLLECTION GRID
-     =================================================== */
+  
+
+
   function initBestCollection() {
     const gridEl         = document.querySelector('#collection-grid');
     const loadMoreBtn    = document.getElementById('collection-load-more-btn');
@@ -1888,8 +1888,8 @@
     if (!gridEl) return;
 
     const products       = window.NEXSOLE?.PRODUCTS || [];
-    // Only use the first 15 products for featured if there are more
-    // actually user said "more than 15 shoes", let's use all products
+    
+    
     const featured       = products; 
     let showingAll       = false;
     const INITIAL_LIMIT  = 6;
@@ -1907,7 +1907,7 @@
         }
       }
 
-      // Fade out existing cards
+      
       const existing = gridEl.querySelectorAll('.product-card');
       existing.forEach(el => el.classList.add('hiding'));
 
@@ -1916,7 +1916,7 @@
         gridEl.querySelectorAll('.product-card').forEach(card => card.classList.add('showing'));
         bindProductCardEvents(gridEl);
         
-        // update favorite buttons
+        
         gridEl.querySelectorAll('.product-fav-btn').forEach(btn => {
           const id = parseInt(btn.dataset.productId);
           btn.classList.toggle('favorited', window.NEXSOLE?.cart?.isFavorite(id) ?? false);
@@ -1936,11 +1936,11 @@
     renderGrid();
   }
 
-  /* ===================================================
-     REVIEWS CAROUSEL
-  /* ===================================================
-     AUTHENTIC REVIEWS CAROUSEL (Moroccan Market & Supabase Sync)
-     =================================================== */
+  
+
+
+
+
   function escapeHtml(str) {
     if (str == null) return '';
     return String(str).replace(/[&<>"']/g, (m) => ({
@@ -1994,7 +1994,6 @@
 
     let reviews = [...DEFAULT_REVIEWS];
 
-    // Attempt to fetch verified reviews from Supabase
     if (window.sbClient) {
       try {
         const { data: dbReviews, error } = await window.sbClient
@@ -2021,7 +2020,6 @@
           reviews = formatted.concat(DEFAULT_REVIEWS).slice(0, 9);
         }
       } catch (err) {
-        // Silent fallback to authentic defaults
       }
     }
 
@@ -2048,7 +2046,6 @@
       `;
     }
 
-    // Show 3 at a time
     let currentSet = 0;
     const setsCount = Math.max(1, Math.ceil(reviews.length / 3));
 
@@ -2067,7 +2064,6 @@
 
     renderReviews();
 
-    // Auto-cycle every 6 seconds, paused on hover
     const reviewInterval = setInterval(() => {
       currentSet = (currentSet + 1) % setsCount;
       renderReviews();
@@ -2076,9 +2072,7 @@
     container.addEventListener('mouseenter', () => clearInterval(reviewInterval));
   }
 
-  /* ===================================================
-     HERO MOUSE PARALLAX
-     =================================================== */
+  
   function initHeroParallax() {
     const wrapper = document.querySelector('.hero-sneaker-wrapper');
     if (!wrapper) return;
@@ -2109,9 +2103,7 @@
     });
   }
 
-  /* ===================================================
-     SCROLL REVEAL
-     =================================================== */
+  
   function initScrollReveal(elements) {
     const targets = elements || document.querySelectorAll('.reveal, .reveal-scale, .reveal-left, .reveal-right');
     if (typeof IntersectionObserver === 'undefined') {
@@ -2131,19 +2123,16 @@
     targets.forEach(el => io.observe(el));
   }
 
-  /* ===================================================
-     EDITORIAL IMAGE COLLAGE
-     =================================================== */
+  
   function initEditorial() {
     const visual = document.querySelector('.editorial-visual');
     if (!visual) return;
 
-    // Use authentic shoe photos from the collection
     const imgSrcs = [
-      'images/b2aaf839-6b10-42f0-88a5-71b23eb18c21.JPG', // Samba Red
-      'images/043da058-5617-461b-b50d-0e6b02cddd94.JPG', // Campus Grey
-      'images/03e0972f-72d5-421d-8f0c-d4219e495966.JPG', // AF1 Baby Blue
-      'images/18198879-d042-443b-9fa8-4157e94777e8.JPG'  // Samba OG White
+      'images/b2aaf839-6b10-42f0-88a5-71b23eb18c21.JPG', 
+      'images/043da058-5617-461b-b50d-0e6b02cddd94.JPG', 
+      'images/03e0972f-72d5-421d-8f0c-d4219e495966.JPG', 
+      'images/18198879-d042-443b-9fa8-4157e94777e8.JPG'  
     ];
 
     visual.innerHTML = imgSrcs.map((src, i) => `
@@ -2158,9 +2147,7 @@
     initScrollReveal(visual.querySelectorAll('.reveal, .reveal-left, .reveal-right'));
   }
 
-  /* ===================================================
-     COUNTDOWN TIMER
-     =================================================== */
+  
   function initCountdown() {
     const daysEl  = document.getElementById('cd-days');
     const hoursEl = document.getElementById('cd-hours');
@@ -2168,7 +2155,6 @@
     const secsEl  = document.getElementById('cd-secs');
     if (!daysEl) return;
 
-    // Target: 2 days from now
     const saved = localStorage.getItem('nexsole_countdown_end');
     let endTime;
     if (saved) {
@@ -2214,9 +2200,7 @@
     const timer = setInterval(updateCountdown, 1000);
   }
 
-  /* ===================================================
-     MODAL & LIGHTBOX OVERLAY EVENTS
-     =================================================== */
+  
   function initModalEvents() {
     const overlay = document.querySelector('.modal-overlay');
     const lightbox = document.getElementById('product-lightbox');
@@ -2224,12 +2208,10 @@
     const lbPrev = document.getElementById('lightbox-prev');
     const lbNext = document.getElementById('lightbox-next');
 
-    // Modal background click
     overlay?.addEventListener('click', e => {
       if (e.target === overlay) closeProductModal();
     });
 
-    // Lightbox events
     lightbox?.addEventListener('click', e => {
       if (e.target === lightbox || e.target.classList.contains('lightbox-img-wrapper')) {
         closeLightbox();
@@ -2246,7 +2228,6 @@
       updateLightboxImage(lightboxState.currentIndex + 1);
     });
 
-    // Global keyboard handling for modal and lightbox
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         if (lightboxState.isOpen) {
@@ -2272,9 +2253,7 @@
     });
   }
 
-  /* ===================================================
-     BUILD STARS HELPER
-     =================================================== */
+  
   function buildStars(rating) {
     return Array.from({length: 5}, (_, i) => {
       if (i < Math.floor(rating)) return '<span>★</span>';
@@ -2285,9 +2264,7 @@
   window.buildStars = buildStars;
   window.openProductModal = openProductModal;
 
-  /* ===================================================
-     SMOOTH SCROLL FOR ANCHOR LINKS
-     =================================================== */
+  
   function initSmoothScroll() {
     document.querySelectorAll('a[href^="#"]').forEach(link => {
       link.addEventListener('click', e => {
@@ -2304,7 +2281,6 @@
             behavior: 'smooth'
           });
 
-          // Update active link immediately if desktop nav link
           if (link.classList.contains('nav-link')) {
             document.querySelectorAll('.nav-links .nav-link').forEach(l => l.classList.remove('active'));
             link.classList.add('active');
@@ -2314,9 +2290,7 @@
     });
   }
 
-  /* ===================================================
-     SETTINGS PANEL + DARK MODE
-     =================================================== */
+  
   function initSettingsPanel() {
     const openBtn   = document.getElementById('settings-open-btn');
     const closeBtn  = document.getElementById('settings-close-btn');
@@ -2347,23 +2321,19 @@
       window.NEXSOLE?.darkPhotos?.applyPhotoTheme(theme === 'dark');
     }
 
-    // Restore saved preference — light mode is the default unless the
-    // visitor has explicitly chosen dark mode before.
     let saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {  }
     applyTheme(saved === 'dark' ? 'dark' : 'light');
 
     toggle?.addEventListener('click', () => {
       const isDark = document.body.getAttribute('data-theme') === 'dark';
       const next = isDark ? 'light' : 'dark';
       applyTheme(next);
-      try { localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* ignore */ }
+      try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {  }
     });
   }
 
-  /* ===================================================
-     PROMO POPUP
-     =================================================== */
+  
   function initPromoPopup() {
     return;
     const overlay = document.getElementById('promo-overlay');
@@ -2375,7 +2345,7 @@
     if (!overlay || !popup) return;
 
     let alreadySeen = false;
-    try { alreadySeen = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) { /* ignore */ }
+    try { alreadySeen = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (e) {  }
     if (alreadySeen) return;
 
     function openPromo() {
@@ -2386,7 +2356,7 @@
     function closePromo() {
       overlay.classList.remove('open');
       popup.classList.remove('open');
-      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) { /* ignore */ }
+      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {  }
     }
 
     closeBtn?.addEventListener('click', closePromo);
@@ -2399,9 +2369,7 @@
     setTimeout(openPromo, 1500);
   }
 
-  /* ===================================================
-     INIT ALL
-     =================================================== */
+  
   document.addEventListener('DOMContentLoaded', () => {
     initLoadingScreen();
     initNavigation();
@@ -2419,7 +2387,6 @@
     initSettingsPanel();
     initPromoPopup();
 
-    // Init cart
     window.NEXSOLE?.cart?.init();
   });
 

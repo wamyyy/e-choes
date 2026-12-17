@@ -1,10 +1,10 @@
-/* =====================================================
-   CasaShoes Admin — Real-Time Supabase & Real Orders Storage
-   - Prioritizes 100% REAL orders placed by users
-   - Captures all customer fields: firstname, lastname, email/gmail, phone, street, apt, city
-   - Archives delivered orders to keep active dashboard clean
-   - Bell chime sound & native desktop push notifications
-   ===================================================== */
+
+
+
+
+
+
+
 
 (function () {
   'use strict';
@@ -46,7 +46,7 @@
       } catch (e) {}
     }
 
-    // --- Web Audio Bell / Chime Generator ---
+    
     initAudioContext() {
       const unlockAudio = () => {
         try {
@@ -80,7 +80,7 @@
 
         const now = this.audioCtx.currentTime;
 
-        // Strike 1: Dual bell harmonic (830.6Hz + 1661.2Hz)
+        
         [830.6, 1661.2, 2491.8].forEach((freq, i) => {
           const osc = this.audioCtx.createOscillator();
           const gain = this.audioCtx.createGain();
@@ -100,7 +100,7 @@
           osc.stop(now + 1.15);
         });
 
-        // Strike 2: Higher pitch ringing chime 130ms later
+        
         setTimeout(() => {
           if (!this.audioCtx || this.audioCtx.state !== 'running') return;
           const t = this.audioCtx.currentTime;
@@ -133,7 +133,7 @@
       localStorage.setItem(STORAGE_KEY_SOUND, this.soundEnabled ? 'true' : 'false');
     }
 
-    // --- Native Desktop / Push Notifications ---
+    
     async requestNotificationPermission() {
       if (!('Notification' in window)) return false;
       if (Notification.permission === 'granted') return true;
@@ -172,7 +172,7 @@
       }
     }
 
-    // --- Supabase Realtime Listener (INSERT / UPDATE / DELETE events) ---
+    
     initSupabaseClient() {
       if (window.sbClient) {
         this.supabase = window.sbClient;
@@ -250,7 +250,7 @@
       return this.formatSupabaseOrder({ ...row, order_items: items });
     }
 
-    // --- Cross-Tab Sync ---
+    
     initBroadcastChannel() {
       if ('BroadcastChannel' in window) {
         this.broadcastChannel = new BroadcastChannel(BROADCAST_CHANNEL);
@@ -361,12 +361,12 @@
     async getOrders() {
       let orders = null;
 
-      // 1. Ensure Supabase client is initialized
+      
       if (!this.supabase) {
         this.initSupabaseClient();
       }
 
-      // 2. Try fetching via Supabase JS client
+      
       if (this.supabase) {
         try {
           const { data, error } = await this.supabase
@@ -384,7 +384,7 @@
         }
       }
 
-      // 3. Fallback to direct REST API fetch if SDK query returned null
+      
       if (!orders) {
         const restRows = await this.fetchFromSupabaseRest();
         if (Array.isArray(restRows)) {
@@ -392,13 +392,13 @@
         }
       }
 
-      // 4. If Supabase succeeded, persist fresh orders and return
+      
       if (orders !== null) {
         await this.saveOrdersLocal(orders);
         return orders;
       }
 
-      // 5. Fallback to LocalStorage cache (only when completely offline)
+      
       try {
         const raw = localStorage.getItem(STORAGE_KEY_ORDERS);
         const cached = raw ? JSON.parse(raw) : [];

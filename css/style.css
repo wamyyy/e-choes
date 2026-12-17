@@ -1,11 +1,11 @@
-/* =====================================================
-   CasaShoes — Premium Sneaker Store
-   Main Stylesheet
-   ===================================================== */
 
-/* --- 1. CSS Custom Properties / Design Tokens --- */
+
+
+
+
+
 :root {
-  /* Colors */
+  
   --clr-primary:       #FF5E2C;
   --clr-primary-light: #FF7A4D;
   --clr-primary-dark:  #E04A1A;
@@ -25,11 +25,11 @@
   --clr-text-muted:    #666666;
   --clr-star:          #FFB800;
 
-  /* Typography */
+  
   --font-primary: 'Outfit', sans-serif;
   --font-heading: 'Outfit', sans-serif;
 
-  /* Font Weights */
+  
   --fw-light:     300;
   --fw-regular:   400;
   --fw-medium:    500;
@@ -38,7 +38,7 @@
   --fw-extrabold: 800;
   --fw-black:     900;
 
-  /* Spacing */
+  
   --space-xs:  0.25rem;
   --space-sm:  0.5rem;
   --space-md:  1rem;
@@ -49,36 +49,36 @@
   --space-4xl: 6rem;
   --space-5xl: 8rem;
 
-  /* Border radius */
+  
   --radius-sm:   6px;
   --radius-md:   12px;
   --radius-lg:   20px;
   --radius-xl:   30px;
   --radius-full: 999px;
 
-  /* Shadows */
+  
   --shadow-sm:  0 2px 8px rgba(0,0,0,0.06);
   --shadow-md:  0 4px 20px rgba(0,0,0,0.10);
   --shadow-lg:  0 8px 40px rgba(0,0,0,0.14);
   --shadow-xl:  0 16px 60px rgba(0,0,0,0.18);
   --shadow-primary: 0 8px 30px rgba(255, 94, 44, 0.35);
 
-  /* Transitions */
+  
   --transition-fast:   0.18s ease;
   --transition-base:   0.28s ease;
   --transition-slow:   0.45s ease;
   --transition-slower: 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Layout */
+  
   --container-max: 1280px;
   --nav-height:    80px;
   --nav-height-sm: 64px;
 }
 
-/* =====================================================
-   Dark Mode — palette: #2D2424 / #5C3D2E / #B85C38 / #E0C097
-   Toggled via body[data-theme="dark"] (see Settings panel)
-   ===================================================== */
+
+
+
+
 body[data-theme="dark"] {
   --clr-primary:       #B85C38;
   --clr-primary-light: #CE7350;
@@ -156,15 +156,15 @@ body[data-theme="dark"] .accordion-content-inner {
   color: var(--clr-text-muted);
 }
 
-/* --- Always-dark brand sections: force them to stay genuinely dark
-   (not the flipped light surface) so their white/light text stays legible --- */
+
+
 body[data-theme="dark"] #site-footer,
 body[data-theme="dark"] #trust-bar {
   background: #1C1512;
 }
 
-/* --- Elements with hardcoded light-mode text/background that would otherwise
-   go invisible once their container's surface flips in dark mode --- */
+
+
 body[data-theme="dark"] .hero-search-trigger {
   background: var(--clr-off-white);
   border-color: var(--clr-gray-300);
@@ -243,24 +243,24 @@ body[data-theme="dark"] .modal-color-dot.selected {
   box-shadow: 0 0 0 2px var(--clr-off-white), 0 0 0 4px var(--clr-primary);
 }
 
-/* --- 2. Reset & Base — Mobile-First Foundation --- */
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  /* Prevent elements from ever creating horizontal overflow */
+  
   min-width: 0;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-height);
-  /* Use 16px root — typography scales via clamp() / rem throughout */
+  
   font-size: 16px;
-  /* iOS Safari text-size-adjust: keeps fonts from zooming on rotation */
+  
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* CRITICAL: prevent horizontal scroll at root level */
+  
   overflow-x: hidden;
   max-width: 100%;
 }
@@ -275,18 +275,18 @@ body {
   color: var(--clr-text);
   background-color: var(--clr-white);
   line-height: 1.6;
-  /* Double overflow-x guard — prevents any child from expanding page width */
+  
   overflow-x: hidden;
   max-width: 100%;
-  /* Dynamic viewport height — accounts for mobile browser chrome (URL bars) */
+  
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
-  /* Prevent long words / URLs from breaking layouts */
+  
   overflow-wrap: break-word;
   word-break: break-word;
 }
 
-/* Responsive media: images, video, canvas, svg never exceed container width */
+
 img,
 video,
 canvas,
@@ -296,18 +296,18 @@ svg {
   display: block;
 }
 
-/* Touch targets: ensure interactive elements meet 48×48 minimum */
+
 button,
 a,
 input,
 select,
 textarea {
-  /* minimum comfortable touch target */
+  
   min-height: 44px;
   touch-action: manipulation;
 }
 
-/* Override min-height for purely decorative / inline elements */
+
 button.inline-icon,
 a.inline-icon {
   min-height: unset;
@@ -329,12 +329,12 @@ ul, ol {
   list-style: none;
 }
 
-/* --- 3. Utility Classes --- */
+
 .container {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  /* Fluid gutter: 12px on tiny phones → 32px on wide screens */
+  
   padding: 0 clamp(0.75rem, 4vw, 2rem);
 }
 
@@ -380,7 +380,7 @@ ul, ol {
   line-height: 1.7;
 }
 
-/* Buttons */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -464,7 +464,7 @@ ul, ol {
   transform: translateX(4px);
 }
 
-/* Star Rating */
+
 .stars {
   display: inline-flex;
   gap: 2px;
@@ -472,7 +472,7 @@ ul, ol {
   font-size: 0.85rem;
 }
 
-/* --- 4. Loading Screen --- */
+
 #loading-screen {
   position: fixed;
   inset: 0;
@@ -522,7 +522,7 @@ ul, ol {
   to   { width: 100%; }
 }
 
-/* --- 5. Header / Navigation --- */
+
 #site-header {
   position: fixed;
   top: 0;
@@ -551,7 +551,7 @@ ul, ol {
   gap: var(--space-xl);
 }
 
-/* Logo */
+
 .nav-logo {
   font-size: 1.6rem;
   font-weight: var(--fw-black);
@@ -580,7 +580,7 @@ ul, ol {
   width: 100%;
 }
 
-/* Nav Links */
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -620,7 +620,7 @@ ul, ol {
   width: 100%;
 }
 
-/* Nav Actions */
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -650,7 +650,7 @@ ul, ol {
   height: 20px;
 }
 
-/* Cart Badge */
+
 .cart-badge {
   position: absolute;
   top: -4px;
@@ -684,7 +684,7 @@ ul, ol {
   100% { transform: scale(1); }
 }
 
-/* Hamburger */
+
 .hamburger {
   display: none;
   flex-direction: column;
@@ -717,7 +717,7 @@ ul, ol {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Mobile Menu */
+
 .mobile-menu {
   position: fixed;
   top: 0;
@@ -771,7 +771,7 @@ ul, ol {
   cursor: pointer;
 }
 
-/* --- Settings panel --- */
+
 .settings-overlay {
   position: fixed;
   inset: 0;
@@ -872,7 +872,7 @@ ul, ol {
   color: var(--clr-text-muted);
 }
 
-/* Dark mode toggle switch — palette: #2D2424 / #5C3D2E / #B85C38 / #E0C097 */
+
 .dark-mode-toggle {
   position: relative;
   flex-shrink: 0;
@@ -934,7 +934,7 @@ body[data-theme="dark"] .settings-row-title {
   color: var(--clr-dark);
 }
 
-/* --- PWA install button (Settings panel) --- */
+
 .pwa-install-btn {
   display: flex;
   align-items: center;
@@ -958,7 +958,7 @@ body[data-theme="dark"] .settings-row-title {
   transform: translateY(0);
 }
 
-/* --- PWA: iOS "Add to Home Screen" sheet --- */
+
 .pwa-ios-overlay {
   position: fixed;
   inset: 0;
@@ -1092,7 +1092,7 @@ body[data-theme="dark"] .pwa-ios-step-icon {
   background: var(--clr-dark-3);
 }
 
-/* --- Promo popup --- */
+
 .promo-overlay {
   position: fixed;
   inset: 0;
@@ -1199,7 +1199,7 @@ body[data-theme="dark"] .promo-popup {
   margin-top: var(--space-xl);
 }
 
-/* Account Overlay (Sign In / Sign Up) */
+
 .account-overlay {
   position: fixed;
   inset: 0;
@@ -1384,7 +1384,7 @@ body[data-theme="dark"] .promo-popup {
   background: var(--clr-gray-100, #f5f5f5);
 }
 
-/* --- Account Dashboard Window & Demo Notice --- */
+
 .account-box.is-dashboard {
   max-width: min(580px, 100vw);
   padding: var(--space-xl);
@@ -1417,7 +1417,7 @@ body[data-theme="dark"] .promo-popup {
   opacity: 0.9;
 }
 
-/* User Profile Header */
+
 .dash-user-header {
   display: flex;
   align-items: center;
@@ -1493,7 +1493,7 @@ body[data-theme="dark"] .promo-popup {
   border-color: #E4483C;
 }
 
-/* Dashboard Tabs */
+
 .dash-tabs {
   display: flex;
   gap: var(--space-xs);
@@ -1533,7 +1533,7 @@ body[data-theme="dark"] .promo-popup {
   display: block;
 }
 
-/* Orders List */
+
 .orders-list {
   display: flex;
   flex-direction: column;
@@ -1781,7 +1781,7 @@ body[data-theme="dark"] .promo-popup {
   opacity: 0.9;
 }
 
-/* Favorites List */
+
 .favorites-list {
   display: flex;
   flex-direction: column;
@@ -2043,7 +2043,7 @@ body[data-theme="dark"] .promo-popup {
   color: var(--clr-gray-400);
 }
 
-/* --- 6. Hero Section --- */
+
 #hero {
   min-height: 100vh;
   display: flex;
@@ -2126,7 +2126,7 @@ body[data-theme="dark"] .promo-popup {
   width: fit-content;
 }
 
-/* Persistent search bar trigger (opens the fullscreen search overlay) */
+
 .hero-search-trigger {
   display: none;
   align-items: center;
@@ -2259,7 +2259,7 @@ body[data-theme="dark"] .promo-popup {
   margin-top: 2px;
 }
 
-/* Hero Image Side */
+
 .hero-visual {
   position: relative;
   display: flex;
@@ -2399,7 +2399,7 @@ body[data-theme="dark"] .promo-popup {
   100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
-/* --- 7. Trust / Service Bar --- */
+
 #trust-bar {
   background: var(--clr-dark);
   padding: var(--space-xl) 0;
@@ -2464,7 +2464,7 @@ body[data-theme="dark"] .promo-popup {
   margin-top: 2px;
 }
 
-/* --- 8. Brands Section --- */
+
 #brands {
   background: var(--clr-white);
 }
@@ -2504,7 +2504,7 @@ body[data-theme="dark"] .promo-popup {
   color: var(--clr-dark);
 }
 
-/* --- 9. Product Category Section --- */
+
 #categories {
   background: var(--clr-off-white);
 }
@@ -2516,7 +2516,7 @@ body[data-theme="dark"] .promo-popup {
   align-items: start;
 }
 
-/* Category Nav */
+
 .category-mobile-toggle {
   display: none;
 }
@@ -2569,14 +2569,14 @@ body[data-theme="dark"] .promo-popup {
   color: var(--clr-gray-400);
 }
 
-/* Product Grid */
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-lg);
 }
 
-/* Product Card */
+
 .product-card {
   background: var(--clr-white);
   border-radius: var(--radius-lg);
@@ -2599,7 +2599,7 @@ body[data-theme="dark"] .promo-popup {
   background: var(--clr-gray-100);
 }
 
-/* --- Image shimmer / fade-in loading system --- */
+
 .img-shimmer {
   position: relative;
   width: 100%;
@@ -2827,7 +2827,7 @@ body[data-theme="dark"] .promo-popup {
   gap: 8px;
 }
 
-/* Category filter animation */
+
 .product-card.hiding {
   animation: cardHide 0.3s ease forwards;
 }
@@ -2845,7 +2845,7 @@ body[data-theme="dark"] .promo-popup {
   to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-/* --- 10. Countdown Section --- */
+
 #countdown-section {
   position: relative;
   overflow: hidden;
@@ -2974,7 +2974,7 @@ body[data-theme="dark"] .promo-popup {
   animation: heroFloat 5s ease-in-out infinite;
 }
 
-/* --- 11. Best Collection Carousel --- */
+
 #best-collection {
   background: var(--clr-white);
   overflow: hidden;
@@ -3015,7 +3015,7 @@ body[data-theme="dark"] .promo-popup {
   margin-top: var(--space-2xl);
 }
 
-/* Premium fluid nav pill container */
+
 .carousel-dots-track {
   display: flex;
   align-items: center;
@@ -3026,7 +3026,7 @@ body[data-theme="dark"] .promo-popup {
   position: relative;
 }
 
-/* Individual dot */
+
 .carousel-dots {
   display: flex;
   align-items: center;
@@ -3053,14 +3053,14 @@ body[data-theme="dark"] .promo-popup {
   transform: scale(1.25);
 }
 
-/* Active dot — expands to a pill with a light-sweep shimmer */
+
 .carousel-dot.active {
   width: 36px;
   background: var(--clr-primary);
   box-shadow: 0 0 0 3px rgba(255,94,44,0.18);
 }
 
-/* Shimmer sweep across the active pill */
+
 .carousel-dot.active::after {
   content: '';
   position: absolute;
@@ -3084,7 +3084,7 @@ body[data-theme="dark"] .promo-popup {
   100% { left: 160%; }
 }
 
-/* Carousel arrow buttons — premium magnetic style */
+
 .carousel-btn {
   width: 48px;
   height: 48px;
@@ -3106,7 +3106,7 @@ body[data-theme="dark"] .promo-popup {
     box-shadow  0.28s ease;
 }
 
-/* Ripple fill on hover */
+
 .carousel-btn::before {
   content: '';
   position: absolute;
@@ -3149,7 +3149,7 @@ body[data-theme="dark"] .promo-popup {
   transform: translateX(2px);
 }
 
-/* --- 12. Editorial / Style Section --- */
+
 #editorial {
   background: var(--clr-white);
 }
@@ -3185,7 +3185,7 @@ body[data-theme="dark"] .promo-popup {
   max-width: 420px;
 }
 
-/* Editorial Image Collage */
+
 .editorial-visual {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3236,7 +3236,7 @@ body[data-theme="dark"] .promo-popup {
   height: 160px;
 }
 
-/* --- 13. Reviews Section --- */
+
 #reviews {
   background: var(--clr-off-white);
 }
@@ -3332,7 +3332,7 @@ body[data-theme="dark"] .promo-popup {
   margin-bottom: 2px;
 }
 
-/* --- 14. Footer --- */
+
 #site-footer {
   background: var(--clr-dark);
   color: var(--clr-white);
@@ -3480,7 +3480,7 @@ body[data-theme="dark"] .promo-popup {
   align-items: center;
 }
 
-/* --- 15. Cart Drawer --- */
+
 .cart-overlay {
   position: fixed;
   inset: 0;
@@ -3754,10 +3754,10 @@ body[data-theme="dark"] .promo-popup {
   box-shadow: var(--shadow-primary);
 }
 
-/* --- 15b. Checkout Flow (form + order animation, same drawer) --- */
 
-/* Drawer becomes a viewport that swaps between 3 sliding views.
-   Only transform + opacity are animated so this stays cheap on low-end devices. */
+
+
+
 .cart-drawer-viewport {
   position: relative;
   flex: 1;
@@ -3776,7 +3776,7 @@ body[data-theme="dark"] .promo-popup {
   transition: transform var(--transition-slower), opacity 0.3s ease;
 }
 
-/* Default (step = cart) */
+
 .cart-view-cart      { transform: translateX(0);    opacity: 1; pointer-events: auto; }
 .cart-view-checkout  { transform: translateX(100%); opacity: 0; pointer-events: none; }
 .cart-view-confirm   { transform: translateX(100%); opacity: 0; pointer-events: none; }
@@ -3816,7 +3816,7 @@ body[data-theme="dark"] .promo-popup {
   height: 18px;
 }
 
-/* --- Checkout form --- */
+
 .checkout-body {
   flex: 1;
   overflow-y: auto;
@@ -3877,7 +3877,7 @@ body[data-theme="dark"] .promo-popup {
   margin-top: 6px;
 }
 
-/* Shipping Address Card in Checkout */
+
 .checkout-shipping-card {
   margin-top: var(--space-xl);
   padding: var(--space-lg);
@@ -3918,7 +3918,7 @@ body[data-theme="dark"] .promo-popup {
   cursor: pointer;
 }
 
-/* Custom City Autocomplete Component (Matching Site Theme) */
+
 .checkout-city-field {
   position: relative;
 }
@@ -4035,7 +4035,7 @@ body[data-theme="dark"] .promo-popup {
   color: var(--clr-dark);
 }
 
-/* --- Captcha & honeypot --- */
+
 .hp-field {
   position: absolute !important;
   left: -9999px;
@@ -4171,7 +4171,7 @@ body[data-theme="dark"] .captcha-question {
   to { transform: rotate(360deg); }
 }
 
-/* --- Order confirmation & animation --- */
+
 .confirm-body {
   flex: 1;
   overflow-y: auto;
@@ -4205,12 +4205,12 @@ body[data-theme="dark"] .captcha-question {
   transform: scale(1);
 }
 
-/* Scene 1: pack — now a custom pre-animated SVG (self-contained SMIL loop),
-   so no CSS keyframes are needed here anymore. */
 
-/* Scenes 2 & 3 (ship / done) now reuse the same custom animated SVG above —
-   it already depicts the full packing → shipping → confirmed journey,
-   so no separate scooter or checkmark art/keyframes are needed. */
+
+
+
+
+
 
 .confirm-title {
   font-size: 1.15rem;
@@ -4258,15 +4258,15 @@ body[data-theme="dark"] .captcha-question {
   animation: cartItemIn 0.35s ease;
 }
 
-/* .confirm-details / .confirm-continue-btn set `display:flex`/`flex` above, which
-   would otherwise override the browser's default `[hidden]{display:none}` rule
-   since author CSS always wins over the UA stylesheet. Restore it explicitly. */
+
+
+
 .confirm-details[hidden],
 .confirm-continue-btn[hidden] {
   display: none;
 }
 
-/* --- 16. Product Modal (Premium Quick-View) --- */
+
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -4316,7 +4316,7 @@ body[data-theme="dark"] .captcha-question {
   box-sizing: border-box;
 }
 
-/* LEFT SIDE: Gallery */
+
 .product-modal-img-side {
   background: #f8f9fa;
   border-radius: 20px 0 0 20px;
@@ -4483,7 +4483,7 @@ body[data-theme="dark"] .captcha-question {
   pointer-events: none;
 }
 
-/* Thumbnails Strip */
+
 .modal-thumbnails-container {
   display: flex;
   gap: 10px;
@@ -4537,7 +4537,7 @@ body[data-theme="dark"] .captcha-question {
   transform: scale(1.04);
 }
 
-/* RIGHT SIDE: Info Panel */
+
 .product-modal-info {
   padding: 2.25rem 2.25rem 2.5rem;
   display: flex;
@@ -4639,7 +4639,7 @@ body[data-theme="dark"] .captcha-question {
   margin-top: -8px;
 }
 
-/* Price & Stock Row */
+
 .modal-price-stock-row {
   display: flex;
   align-items: center;
@@ -4708,7 +4708,7 @@ body[data-theme="dark"] .captcha-question {
   margin: 2px 0;
 }
 
-/* Selectors Block (Color & Size) */
+
 .modal-selector-block {
   display: flex;
   flex-direction: column;
@@ -4815,7 +4815,7 @@ body[data-theme="dark"] .captcha-question {
   box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #111111;
 }
 
-/* Size Guide trigger link */
+
 .modal-size-guide-link {
   background: none;
   border: none;
@@ -4836,7 +4836,7 @@ body[data-theme="dark"] .captcha-question {
   color: var(--clr-primary);
 }
 
-/* Size Buttons Grid */
+
 .modal-sizes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
@@ -4895,7 +4895,7 @@ body[data-theme="dark"] .captcha-question {
   pointer-events: none;
 }
 
-/* Error State on Size Block */
+
 .modal-selector-block.has-error .modal-sizes-grid {
   border-radius: 8px;
   padding: 4px;
@@ -4929,7 +4929,7 @@ body[data-theme="dark"] .captcha-question {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Purchase Row (Quantity + Add to Cart) */
+
 .modal-purchase-row {
   display: flex;
   gap: 12px;
@@ -5060,7 +5060,7 @@ body[data-theme="dark"] .captcha-question {
   animation: none;
 }
 
-/* Trust Bar */
+
 .modal-trust-bar {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -5083,7 +5083,7 @@ body[data-theme="dark"] .captcha-question {
   flex-shrink: 0;
 }
 
-/* Accordions */
+
 .modal-accordions {
   display: flex;
   flex-direction: column;
@@ -5192,7 +5192,7 @@ body[data-theme="dark"] .captcha-question {
   background: #fdfdfd;
 }
 
-/* Fullscreen Lightbox */
+
 .lightbox-overlay {
   position: fixed;
   inset: 0;
@@ -5293,7 +5293,7 @@ body[data-theme="dark"] .captcha-question {
   letter-spacing: 0.05em;
 }
 
-/* --- 17. Toast Notification --- */
+
 .toast {
   position: fixed;
   bottom: var(--space-xl);
@@ -5322,7 +5322,7 @@ body[data-theme="dark"] .captcha-question {
   background: var(--clr-primary);
 }
 
-/* --- 18. Scroll Reveal Base States --- */
+
 .reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -5373,7 +5373,7 @@ body[data-theme="dark"] .captcha-question {
 [class*="reveal-delay-4"] { transition-delay: 0.4s; }
 [class*="reveal-delay-5"] { transition-delay: 0.5s; }
 
-/* --- 19. Reduced Motion --- */
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -5403,11 +5403,11 @@ body[data-theme="dark"] .captcha-question {
   }
 }
 
-/* ============================================================
-   RESPONSIVE BREAKPOINTS
-   ============================================================ */
 
-/* --- Tablet (1024px and below) --- */
+
+
+
+
 @media (max-width: 1024px) {
   :root {
     --space-5xl: 5rem;
@@ -5453,7 +5453,7 @@ body[data-theme="dark"] .captcha-question {
     flex: 0 0 calc(50% - var(--space-sm));
   }
 
-  /* Product Modal Responsive (Tablet) */
+  
   .modal-overlay {
     padding: 1.25rem;
     box-sizing: border-box;
@@ -5485,7 +5485,7 @@ body[data-theme="dark"] .captcha-question {
   }
 }
 
-/* --- Small Tablet (768px and below) --- */
+
 @media (max-width: 768px) {
   :root {
     --space-5xl: 3.5rem;
@@ -5497,7 +5497,7 @@ body[data-theme="dark"] .captcha-question {
     padding: 0 var(--space-md);
   }
 
-  /* Nav */
+  
   .nav-links {
     display: none;
   }
@@ -5514,7 +5514,7 @@ body[data-theme="dark"] .captcha-question {
     display: none;
   }
 
-  /* Search Overlay Mobile Adjustments */
+  
   .search-overlay {
     padding-top: var(--space-md);
   }
@@ -5542,7 +5542,7 @@ body[data-theme="dark"] .captcha-question {
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Hero Section Mobile Fixes */
+  
   .hero {
     background: radial-gradient(circle at 50% 12%, rgba(255, 94, 44, 0.08) 0%, rgba(255, 255, 255, 0) 65%), #ffffff;
     overflow: hidden;
@@ -5563,10 +5563,10 @@ body[data-theme="dark"] .captcha-question {
     min-height: auto;
   }
 
-  /* The hero used to force min-height:100vh even though the mobile layout's
-     content is much shorter, which left a large empty gap between the fixed
-     header and the search bar while the content sat centered in that tall
-     box. Let the section size to its content instead. */
+  
+
+
+
   #hero {
     min-height: auto;
     align-items: flex-start;
@@ -5653,26 +5653,26 @@ body[data-theme="dark"] .captcha-question {
     margin: 0.25rem 0;
   }
 
-  /* Trust bar */
+  
   .trust-bar-inner {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-sm);
   }
 
-  /* Brands */
+  
   .brands-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--space-sm);
   }
 
-  /* Category Layout on Mobile */
+  
   .categories-inner {
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
 
-  /* Category list is a closed, zero-height dropdown by default so it can
-     never overlap the product grid underneath it */
+  
+
   .category-nav {
     display: none;
     width: 100%;
@@ -5732,9 +5732,9 @@ body[data-theme="dark"] .captcha-question {
     text-align: left;
   }
 
-  /* Tapping the hamburger expands the full list as a white dropdown panel,
-     placed after the toggle in normal flow — it can only push content down,
-     never overlap it */
+  
+
+
   .category-nav.open {
     display: block;
     background: var(--clr-white);
@@ -5744,7 +5744,7 @@ body[data-theme="dark"] .captcha-question {
     margin-bottom: 0.75rem;
   }
 
-  /* Countdown */
+  
   .countdown-inner {
     grid-template-columns: 1fr;
     text-align: center;
@@ -5767,7 +5767,7 @@ body[data-theme="dark"] .captcha-question {
     justify-content: center;
   }
 
-  /* Editorial */
+  
   .editorial-inner {
     grid-template-columns: 1fr;
     gap: var(--space-2xl);
@@ -5781,7 +5781,7 @@ body[data-theme="dark"] .captcha-question {
     height: 140px;
   }
 
-  /* Product Modal Responsive Bottom-Sheet / Mobile Card */
+  
   .modal-overlay {
     align-items: flex-end;
     padding: 0;
@@ -5824,7 +5824,7 @@ body[data-theme="dark"] .captcha-question {
     box-sizing: border-box;
   }
 
-  /* Close button sits on the modal card itself, not floating above it */
+  
   .modal-close {
     position: absolute;
     top: 14px;
@@ -5978,7 +5978,7 @@ body[data-theme="dark"] .captcha-question {
     font-size: 0.8rem;
   }
 
-  /* Lightbox mobile */
+  
   .lightbox-overlay {
     padding: 0.75rem;
   }
@@ -6004,7 +6004,7 @@ body[data-theme="dark"] .captcha-question {
     padding: 5px 12px;
   }
 
-  /* Footer */
+  
   .footer-grid {
     grid-template-columns: 1fr;
     gap: var(--space-xl);
@@ -6016,7 +6016,7 @@ body[data-theme="dark"] .captcha-question {
   }
 }
 
-/* --- Mobile (480px and below - iPhone 12/13/14/15/16 Pro, Pixel, Galaxy) --- */
+
 @media (max-width: 480px) {
   .nav-actions {
     gap: 4px;
@@ -6064,7 +6064,7 @@ body[data-theme="dark"] .captcha-question {
     font-size: 0.7rem;
   }
 
-  /* Product grid & card optimizations */
+  
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
@@ -6191,7 +6191,7 @@ body[data-theme="dark"] .captcha-question {
   }
 }
 
-/* --- Extra Small Phones (360px and below) --- */
+
 @media (max-width: 360px) {
   .container {
     padding: 0 8px;
@@ -6263,7 +6263,7 @@ body[data-theme="dark"] .captcha-question {
   }
 }
 
-/* Suppress all popup toast notifications */
+
 .toast {
   display: none !important;
   opacity: 0 !important;
@@ -6271,19 +6271,19 @@ body[data-theme="dark"] .captcha-question {
   pointer-events: none !important;
 }
 
-/* =============================================================
-   RESPONSIVE PATCH — Mobile-First Comprehensive Fixes
-   Covers: 320px, 375px, 425px, 768px, 1024px+
-   Rules here override above styles to fix overflow, layout,
-   touch targets, typography, and spacing on all screen sizes.
-   ============================================================= */
 
-/* ── Global overflow & flex wrap safety net ── */
+
+
+
+
+
+
+
 .flex-wrap-mobile {
   flex-wrap: wrap;
 }
 
-/* All flex rows that could overflow on narrow screens */
+
 .nav-inner,
 .nav-actions,
 .hero-cta,
@@ -6293,21 +6293,21 @@ body[data-theme="dark"] .captcha-question {
   flex-wrap: wrap;
 }
 
-/* Responsive product grids using auto-fit — never break layout */
+
 .product-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 }
 
-/* Tables: ensure they fill their containers but don't overflow page */
+
 table {
   width: 100%;
-  /* Do NOT use table-layout: fixed globally — it breaks column sizing.
-     Use overflow-x: auto on the wrapper (.table-scroll-container) instead. */
+  
+
 }
 
-/* ─────────────────────────────────────────────
-   BREAKPOINT: 1024px — Tablet Landscape / Small Laptop
-   ───────────────────────────────────────────── */
+
+
+
 @media (min-width: 1024px) {
   .container {
     padding: 0 clamp(1.5rem, 3vw, 2rem);
@@ -6318,53 +6318,53 @@ table {
   }
 }
 
-/* ─────────────────────────────────────────────
-   BREAKPOINT: 768px — Tablet Portrait
-   ───────────────────────────────────────────── */
+
+
+
 @media (max-width: 768px) {
-  /* Fluid section padding */
+  
   .section {
     padding: clamp(2rem, 8vw, 3.5rem) 0;
   }
 
-  /* Hero: already handled above, but lock flex children */
+  
   .hero-cta {
     justify-content: center;
     gap: clamp(0.5rem, 2vw, 0.75rem);
   }
 
-  /* Trust bar: 2 columns */
+  
   .trust-bar-inner {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* Product grid: 2 columns */
+  
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(0.5rem, 2vw, 1rem);
   }
 
-  /* Footer grid: single column */
+  
   .footer-grid {
     grid-template-columns: 1fr;
   }
 
-  /* Checkout row: 2 cols → 1 col on very narrow */
+  
   .checkout-row {
     grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
   }
 
-  /* Prevent cart drawer from overflowing */
+  
   .cart-drawer {
     max-width: 100vw;
     width: 100vw;
   }
 }
 
-/* ─────────────────────────────────────────────
-   BREAKPOINT: 425px — Large Mobile (iPhone Pro Max, Galaxy S)
-   ───────────────────────────────────────────── */
+
+
+
 @media (max-width: 425px) {
   :root {
     --space-5xl: 3rem;
@@ -6394,19 +6394,19 @@ table {
     grid-template-columns: 1fr;
   }
 
-  /* Buttons: full-width on small phones */
+  
   .btn {
     padding: 0.75rem 1.25rem;
     font-size: 0.875rem;
   }
 
-  /* Trust bar: 2 cols */
+  
   .trust-bar-inner {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.5rem;
   }
 
-  /* Section header tighter */
+  
   .section-header {
     margin-bottom: clamp(1.25rem, 5vw, 2rem);
   }
@@ -6416,9 +6416,9 @@ table {
   }
 }
 
-/* ─────────────────────────────────────────────
-   BREAKPOINT: 375px — Standard Mobile (iPhone SE, iPhone 14)
-   ───────────────────────────────────────────── */
+
+
+
 @media (max-width: 375px) {
   :root {
     --space-5xl: 2.5rem;
@@ -6445,7 +6445,7 @@ table {
     gap: 0.5rem;
   }
 
-  /* Countdown numbers tighter */
+  
   .countdown-number {
     min-width: 48px;
     font-size: clamp(1.2rem, 7vw, 1.5rem);
@@ -6456,13 +6456,13 @@ table {
     font-size: 1rem;
   }
 
-  /* Trust bar: 2 cols */
+  
   .trust-bar-inner {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.375rem;
   }
 
-  /* Cart / checkout full width */
+  
   .cart-drawer {
     width: 100vw;
   }
@@ -6472,7 +6472,7 @@ table {
     gap: 0;
   }
 
-  /* Product card: tighten body */
+  
   .product-card-body {
     padding: 8px 6px 10px;
   }
@@ -6486,9 +6486,9 @@ table {
   }
 }
 
-/* ─────────────────────────────────────────────
-   BREAKPOINT: 320px — Tiny Mobile (iPhone SE 1st gen, small Android)
-   ───────────────────────────────────────────── */
+
+
+
 @media (max-width: 320px) {
   :root {
     --space-5xl: 2rem;
@@ -6510,7 +6510,7 @@ table {
     font-size: 0.85rem;
   }
 
-  /* Force single column on everything */
+  
   .product-grid {
     grid-template-columns: 1fr 1fr;
     gap: 0.375rem;
@@ -6568,17 +6568,17 @@ table {
   }
 }
 
-/* ─────────────────────────────────────────────
-   UNIVERSAL SAFE GUARDS (apply at all widths)
-   Prevent any element from ever causing page-level overflow
-   ───────────────────────────────────────────── */
 
-/* Flex rows that commonly cause overflow */
+
+
+
+
+
 .nav-inner {
   overflow: hidden;
 }
 
-/* Image containers in cards */
+
 .product-card-img-wrapper,
 .fav-img,
 .search-result-img-wrap {
@@ -6586,12 +6586,12 @@ table {
   max-width: 100%;
 }
 
-/* Ensure modals/drawers never exceed viewport.
-   NOTE: .account-box, .product-modal and .promo-popup each define their
-   own intentional desktop max-width (e.g. 380px) using max-width: min(Xpx, 100vw)
-   directly in their own rules above — they are deliberately left out of this
-   list so this safeguard can't blow away that cap with a flat 100vw and make
-   them stretch full-bleed on desktop. */
+
+
+
+
+
+
 .modal-overlay,
 .cart-drawer,
 .settings-panel,
@@ -6599,21 +6599,21 @@ table {
   max-width: 100vw;
 }
 
-/* Tables inside admin/data sections scroll horizontally inside their own container, not at page level */
+
 .table-responsive-wrapper {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-/* Prevent checkout inputs from overflowing on iOS */
+
 input,
 select,
 textarea {
   max-width: 100%;
 }
 
-/* Minimum touch target for icon-only buttons */
+
 .nav-icon-btn,
 .hamburger,
 .cart-btn,
@@ -6632,14 +6632,14 @@ textarea {
   justify-content: center;
 }
 
-/* iOS/Android Safe Area Inset Support */
+
 .cart-drawer,
 .checkout-body,
 .mobile-nav-bar {
   padding-bottom: max(16px, env(safe-area-inset-bottom, 16px));
 }
 
-/* Floating WhatsApp Button for Moroccan Shoppers */
+
 .floating-whatsapp-btn {
   position: fixed;
   bottom: max(20px, env(safe-area-inset-bottom, 20px));

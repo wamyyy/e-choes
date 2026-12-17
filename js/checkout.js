@@ -1,8 +1,8 @@
-/* =====================================================
-   CasaShoes — Checkout Flow
-   Handles: cart -> checkout form -> animated confirmation
-   All inside the same cart drawer (no page navigation).
-   ===================================================== */
+
+
+
+
+
 
 (function () {
   'use strict';
@@ -76,13 +76,13 @@
     'boujdour': { region: 'Laâyoune-Sakia El Hamra', postal: '71000' }
   };
 
-  /* --- Helpers --- */
+  
   function $(id) { return document.getElementById(id); }
   function drawer() { return $('cart-drawer'); }
 
   function setStep(step) {
     const d = drawer();
-    if (d) d.dataset.step = step; // 'cart' | 'checkout' | 'confirm'
+    if (d) d.dataset.step = step; 
   }
 
   function clearTimers() {
@@ -90,7 +90,7 @@
     sceneTimers = [];
   }
 
-  /* --- Captcha (math question) + honeypot --- */
+  
   let captchaAnswer = null;
   let captchaShownAt = Date.now();
 
@@ -122,7 +122,7 @@
     if (input) input.focus({ preventScroll: false });
   }
 
-  /* --- Step: Cart -> Checkout --- */
+  
   function goToCheckout() {
     const cartApi = window.NEXSOLE && window.NEXSOLE.cart;
     if (!cartApi || cartApi.getCartCount() === 0) {
@@ -151,7 +151,7 @@
     if (tot) tot.textContent = total;
   }
 
-  /* --- Validation --- */
+  
   function fieldEls(name) {
     return {
       input: $(`checkout-${name}`),
@@ -195,13 +195,11 @@
     }
 
     const phoneClean = data.phone.replace(/[\s.-]/g, '');
-    // Moroccan phone format: 06/07/05 or +2126/+2127/+2125
     if (!/^(?:(?:\+?212)|0)[5-7]\d{8}$/.test(phoneClean)) {
       showError('phone', 'Numéro de téléphone marocain invalide (ex: 06 12 34 56 78 ou 07 70 22 09 25).');
       ok = false;
     }
 
-    // Email is OPTIONAL for Moroccan COD checkout
     const emailClean = data.email.trim();
     if (emailClean && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailClean)) {
       showError('email', 'Format d\'email invalide (ou laissez vide).');
@@ -221,7 +219,7 @@
     return ok;
   }
 
-  /* --- Submit --- */
+  
   function handleSubmit(e) {
     e.preventDefault();
     const form = $('checkout-form');
@@ -243,13 +241,11 @@
       return;
     }
 
-    // Honeypot: real users never see/fill this field
     const honeypot = form.querySelector('[name="website"]');
     if (honeypot && honeypot.value.trim() !== '') {
       return;
     }
 
-    // Captcha check
     const captchaInput = $('checkout-captcha');
     const given = captchaInput ? captchaInput.value.trim() : '';
     if (!given) {
@@ -265,7 +261,6 @@
       if (box) box.classList.add('invalid');
       return;
     }
-    // Bots submit instantly
     if (Date.now() - captchaShownAt < 2500) {
       captchaFailed('Veuillez patienter une seconde puis réessayer.');
       return;
@@ -345,7 +340,6 @@
       }))
     };
 
-    // Save the order directly to Supabase (the admin panel reads it from there in realtime)
     if (window.sbClient) {
       try {
         const { error: orderErr } = await window.sbClient
@@ -395,7 +389,6 @@
       }
     }
 
-    // Save into local admin orders cache & customer account
     try {
       if (accountApi && accountApi.addOrder) {
         accountApi.addOrder({
@@ -421,7 +414,6 @@
       console.warn('[Checkout] Local storage sync error:', e);
     }
 
-    // Advance to confirmation screen
     setStep('confirm');
     runConfirmAnimation(data);
   }
@@ -461,7 +453,7 @@
     errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
-  /* --- Confirmation animation sequence --- */
+  
   function runConfirmAnimation(data) {
     const stage = $('confirm-anim-stage');
     const title = $('confirm-title');
@@ -472,14 +464,12 @@
 
     clearTimers();
 
-    // Reset to scene 1
     stage.classList.remove('scene-pack', 'scene-ship', 'scene-done');
     if (details) details.hidden = true;
     if (continueBtn) continueBtn.hidden = true;
     if (title) title.textContent = 'Packing your order…';
     if (sub) sub.textContent = 'Placing your shoes safely in the box.';
 
-    // Force reflow so the restart of scoped CSS animations is guaranteed.
     void stage.offsetWidth;
     stage.classList.add('scene-pack');
 
@@ -656,7 +646,7 @@
     });
   }
 
-  /* --- Init --- */
+  
   function init() {
     $('cart-checkout-btn')?.addEventListener('click', goToCheckout);
     $('checkout-back-btn')?.addEventListener('click', backToCart);

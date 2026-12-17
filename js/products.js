@@ -1,8 +1,8 @@
-/* =====================================================
-   CasaShoes — Product Catalog (19 Distinct Shoe Products)
-   Every shoe model & colorway is 100% isolated into its own
-   individual buyable product with only its own matching angle photos.
-   ===================================================== */
+
+
+
+
+
 
 const PRODUCTS = [
   {
@@ -466,7 +466,7 @@ const CATEGORIES = [
   { id: "adidas", label: "Adidas Brand" }
 ];
 
-// Export for other modules
+
 window.NEXSOLE = window.NEXSOLE || {};
 window.NEXSOLE.PRODUCTS = PRODUCTS;
 window.NEXSOLE.CATEGORIES = CATEGORIES;

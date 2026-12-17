@@ -1,81 +1,78 @@
-# CasaShoes — Deploy Guide (GitHub + Vercel)
+# CasaShoes
 
-This is a **static site** (plain HTML/CSS/JS) with a **Supabase** backend.
-There is nothing to "build" — Vercel just serves these files directly, so
-deployment is very simple.
+CasaShoes is a responsive footwear storefront for browsing products, managing a cart, and placing cash-on-delivery orders in Morocco. It also includes customer accounts, order history, and a separate admin dashboard for handling orders.
 
-## 1. What's in this folder (this is everything you need)
+The site is built with plain HTML, CSS, and JavaScript. There is no frontend build step or package manager to install.
 
-```
-index.html            → the public store
-admin.html             → the admin dashboard
-admin-login.html       → admin login page
-admin-manifest.json    → PWA manifest for the admin app
-admin-sw.js            → service worker for the admin app
-manifest.json          → PWA manifest for the main store
-service-worker.js      → service worker for the main store
-css/style.css          → all styles
-js/                     → all site + admin logic (Supabase calls live here)
-images/                 → product photos, icons
-supabase-schema.sql     → run this once in your Supabase project (SQL Editor)
-.env.example            → template only, NOT real secrets
-.gitignore              → makes sure real .env files never get committed
-vercel.json             → tells Vercel this is a static site + sets cache headers
-```
+## What’s included
 
-Nothing else is required — no `package.json`, no build step, no `node_modules`.
+- Product catalogue with search, category filters, product details, and image galleries
+- Shopping cart and checkout with Moroccan phone-number validation
+- Customer sign-in, order history, and saved favourites
+- Admin sign-in and an order dashboard with status management and CSV export
+- Supabase integration for authentication, orders, and reviews
+- Progressive Web App manifest and service worker for install and offline support
 
-## 2. Push it to GitHub
+## Run locally
+
+You’ll need a local static web server; opening `index.html` directly does not support service workers.
+
+For example, with Python installed:
 
 ```bash
-cd casashoes            # this folder
+python -m http.server 8000
+```
+
+Then open [http://localhost:8000](http://localhost:8000). The site loads product data from `js/products.js` and images from `images/`.
+
+## Project layout
+
+```text
+.
+├── css/                 Storefront styles
+├── images/              Product photography and app icons
+├── js/                  Storefront, cart, checkout, and admin scripts
+├── admin-login.html     Admin sign-in
+├── admin.html           Order management dashboard
+├── index.html           Storefront
+├── manifest.json        Storefront PWA settings
+├── admin-manifest.json  Admin PWA settings
+├── service-worker.js    Storefront caching and offline behavior
+└── vercel.json          Vercel cache headers and URL settings
+```
+
+## Supabase
+
+The browser client is initialized in `js/supabase-client.js`. The admin data service also has Supabase configuration in `js/admin-supabase.js`.
+
+The app expects Supabase Auth and database tables for `profiles`, `orders`, and `order_items`. The storefront can also read approved entries from `reviews`. This repository does not include a database schema or migration, so configure those tables, relationships, and Row Level Security policies in your Supabase project before using the app with a new database.
+
+The admin account must have an `admin` role in `profiles`. The login code displays a SQL promotion command when an account needs that role; only run it for an account you control.
+
+The Supabase anon key is used by browser code and is not a server secret. Keep Row Level Security enabled and never put a Supabase `service_role` key in frontend code or commit it to GitHub. If you connect your own Supabase project, update the URL and anon key in the browser client and admin data service.
+
+Checkout writes orders directly to Supabase from the browser.
+
+## Deploy to Vercel
+
+1. Push the project to a GitHub repository.
+2. In Vercel, import that repository.
+3. Use the **Other** framework preset. There is no frontend build command; serve the project from the repository root.
+4. Deploy, then test the storefront, account flows, checkout, and admin sign-in on the deployed URL.
+
+Vercel serves the static site. The service worker and install prompt require HTTPS, which Vercel provides on deployed sites.
+
+## Push to GitHub
+
+Create the empty `wamyyy/e-choes` repository on GitHub, then run these commands from the project folder:
+
+```bash
 git init
 git add .
-git commit -m "Initial deploy"
+git commit -m "Add CasaShoes storefront"
 git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
+git remote add origin https://github.com/wamyyy/e-choes.git
 git push -u origin main
 ```
 
-⚠️ Before pushing, double check you never commit a real `.env` file. This
-project doesn't need one — the Supabase keys used in `js/supabase-client.js`
-are the public **anon key** (safe to expose; it's protected by Row Level
-Security policies in `supabase-schema.sql`, not by secrecy). Never add a
-Supabase **service_role** key anywhere in this repo.
-
-## 3. Deploy on Vercel
-
-1. Go to https://vercel.com/new
-2. Import the GitHub repo you just pushed.
-3. Framework preset: choose **"Other"** (or leave it — Vercel will auto-detect
-   a static site since there's no `package.json`/build script).
-4. Root directory: leave as `/` (the repo root — this folder).
-5. Build command: leave empty. Output directory: leave empty / `.`
-6. Click **Deploy**.
-
-That's it — no environment variables need to be set in Vercel, because the
-Supabase URL/anon key are already inside `js/supabase-client.js` (they're
-meant to be public).
-
-## 4. One-time Supabase setup (if not done already)
-
-In your Supabase project → **SQL Editor** → paste and run the contents of
-`supabase-schema.sql`. This creates the `orders`, `order_items`, `profiles`,
-etc. tables, sets up Row Level Security, and enables realtime updates on
-`orders` (needed for the "admin confirms → customer sees it instantly"
-feature).
-
-To make your own account an admin, run in the SQL Editor:
-```sql
-SELECT public.promote_user_to_admin('your_email@example.com');
-```
-(You must sign up with that email first, either on the site or via
-`admin-login.html`.)
-
-## 5. After deploying
-
-- Store: `https://<your-project>.vercel.app/`
-- Admin dashboard: `https://<your-project>.vercel.app/admin-login.html`
-
-If you connect a custom domain later, do it from the Vercel project
-settings → Domains — no code changes needed.
+Before publishing, check that the repository contains no passwords, service-role keys, or other private credentials. The frontend anon key is designed for browser use, but database access still needs appropriate Row Level Security policies.

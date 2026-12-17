@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>EL WAMY — Admin Dashboard</title>
 
-  <!-- PWA & Mobile Meta Tags -->
+  
   <link rel="manifest" href="admin-manifest.json">
   <meta name="theme-color" content="#2563EB">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="images/elwamy-logo.jpg">
   <link rel="icon" type="image/jpeg" href="images/elwamy-logo.jpg">
 
-  <!-- Invalidate stale Service Worker cache for Admin -->
+  
   <script>
     if ('caches' in window) {
       caches.keys().then(keys => {
@@ -27,11 +27,11 @@
     }
   </script>
 
-  <!-- Supabase JS Client v2 & Configuration -->
+  
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-client.js?v=2.6"></script>
 
-  <!-- Protected Route Guard (Verified via Supabase Auth & Profile Role) -->
+  
   <script src="js/admin-auth.js?v=3.0"></script>
   <script>
     if (!window.AdminAuth || !window.AdminAuth.isAuthenticated()) {
@@ -41,12 +41,12 @@
     }
   </script>
 
-  <!-- Google Fonts: Inter & Outfit -->
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN -->
+  
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -67,15 +67,15 @@
 
 
   <style>
-    /* ── Mobile-First Reset ── */
+    
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      min-width: 0; /* prevent flex/grid children from ever overflowing */
+      min-width: 0; 
     }
 
-    /* ── Prevent horizontal scroll at root level ── */
+    
     html {
       scroll-behavior: smooth;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -88,78 +88,78 @@
     body {
       overflow-x: hidden;
       max-width: 100%;
-      min-height: 100dvh; /* dynamic viewport height — respects mobile browser chrome */
+      min-height: 100dvh; 
       overflow-wrap: break-word;
       word-break: break-word;
     }
 
-    /* ── Responsive media ── */
+    
     img, video, canvas, svg {
       max-width: 100%;
       height: auto;
       display: block;
     }
 
-    /* ── Minimum 44px touch targets ── */
+    
     button, a, input, select, textarea {
       min-height: 44px;
       touch-action: manipulation;
     }
 
-    /* ── Inline/icon exceptions ── */
+    
     span, label, p, h1, h2, h3, h4, h5, h6 {
       min-height: unset;
     }
 
-    /* ── Inputs & selects: prevent iOS zoom (needs >= 16px font) ── */
+    
     input, select, textarea {
       font-size: max(16px, 1rem);
       max-width: 100%;
     }
 
-    /* ── Scrollbar styling ── */
+    
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-    /* ── Touch manipulation utility ── */
+    
     .touch-manipulation { touch-action: manipulation; }
 
-    /* ── Admin: desktop table only scrolls inside its own box, never the page ── */
+    
     .table-scroll-container {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
 
-    /* ── Stats grid: fluid columns that wrap cleanly ── */
+    
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
       gap: 0.75rem;
     }
 
-    /* ── Mobile card status buttons: 3-column grid, always fits ── */
+    
     .status-btn-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0.375rem;
     }
 
-    /* ── Prevent modal from overflowing viewport ── */
+    
     .modal-backdrop > div {
       max-width: min(576px, calc(100vw - 1.5rem));
       max-height: 90dvh;
       overflow-y: auto;
     }
 
-    /* ── Fluid modal body ── */
+    
     #modal-order-details .py-4 {
       max-height: clamp(60vh, 75vh, 85dvh);
     }
 
-    /* ─── 320px — Tiny phones ─── */
+    
     @media (max-width: 320px) {
       .metrics-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -170,45 +170,45 @@
         gap: 0.25rem;
       }
 
-      /* Status button text smaller */
+      
       .btn-status-action span {
         font-size: 0.62rem;
       }
     }
 
-    /* ─── 375px — iPhone SE / 14 ─── */
+    
     @media (max-width: 375px) {
       .metrics-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    /* ─── 425px — iPhone Pro Max / Galaxy ─── */
+    
     @media (max-width: 425px) {
       .metrics-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      /* Header: stack on very small screens */
+      
       header .flex.items-center.gap-3 {
         gap: 0.5rem;
       }
     }
 
-    /* ─── 768px — Tablet Portrait ─── */
+    
     @media (max-width: 768px) {
       main {
         padding-left: 1rem;
         padding-right: 1rem;
       }
 
-      /* Tabs: smaller text on mobile */
+      
       #view-tab-active span,
       #view-tab-archived span {
         font-size: 0.7rem;
       }
 
-      /* Pagination: stack vertically */
+      
       .pagination-bar {
         flex-direction: column;
         align-items: center;
@@ -216,7 +216,7 @@
       }
     }
 
-    /* ─── 1024px+ — Desktop ─── */
+    
     @media (min-width: 1024px) {
       .metrics-grid {
         grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -226,12 +226,12 @@
 </head>
 <body class="min-h-full font-sans text-slate-800 antialiased flex flex-col bg-[#F8FAFC]">
 
-  <!-- ==================== TOP NAVIGATION / HEADER ==================== -->
+  
   <header class="sticky top-0 z-30 bg-white border-b border-slate-200/80 shadow-sm" style="padding-top: env(safe-area-inset-top, 0px);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-14 gap-3">
 
-        <!-- Left: Minimal page title (no logo/brand name) -->
+        
         <div class="flex items-center gap-2 shrink-0">
           <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shadow-sm shadow-blue-500/30 shrink-0">
             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -244,7 +244,7 @@
           </div>
         </div>
 
-        <!-- Center: Global Search Bar (desktop) -->
+        
         <div class="flex-1 max-w-md hidden md:block">
           <div class="relative">
             <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -264,10 +264,10 @@
           </div>
         </div>
 
-        <!-- Right: Sound Alerts + Store + Profile — always visible, even on mobile -->
+        
         <div class="flex items-center gap-1.5 sm:gap-2">
           
-          <!-- 🔊 Sound Alerts Toggle -->
+          
           <button id="btn-sound-toggle" 
             class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 active:scale-95 transition-all shadow-xs touch-manipulation" 
             title="Toggle Real-Time Audio Bell & Desktop Alerts">
@@ -278,8 +278,8 @@
             <span id="sound-toggle-label" class="whitespace-nowrap hidden sm:inline">Alerts ON</span>
           </button>
 
-          <!-- 🛍️ Storefront Quick Link -->
-          <a href="https://casachoes.vercel.app/" 
+          
+          <a href="https://casashoes.store/" 
             class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold active:scale-95 transition-all shadow-xs touch-manipulation" 
             title="Open Storefront">
             <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -288,12 +288,12 @@
             <span class="hidden sm:inline">Store</span>
           </a>
 
-          <!-- 👤 Admin Profile Avatar -->
+          
           <div class="w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-xs shadow-sm cursor-pointer hover:bg-slate-700 transition-colors touch-manipulation" title="Admin Profile">
             AD
           </div>
 
-          <!-- 🚪 Logout Button -->
+          
           <button 
             id="btn-admin-logout"
             onclick="if(window.AdminAuth) window.AdminAuth.logout();"
@@ -310,7 +310,7 @@
 
       </div>
 
-      <!-- Mobile Search Bar -->
+      
       <div class="py-2.5 md:hidden border-t border-slate-100">
         <div class="relative">
           <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -330,16 +330,16 @@
   </header>
 
 
-  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-12">
 
     <div class="space-y-6">
 
-      <!-- ==================== METRICS / STATS CARDS SECTION ==================== -->
+      
       <section aria-label="Order Metrics">
         <div class="metrics-grid">
           
-          <!-- 1. Total Orders -->
+          
           <div id="card-metric-total" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all cursor-pointer group">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-500 group-hover:text-slate-700 transition-colors">Total Orders</span>
@@ -352,7 +352,7 @@
             <p class="text-[11px] text-slate-400 mt-1 font-medium">Click to show all</p>
           </div>
 
-          <!-- 2. Confirmed -->
+          
           <div id="card-metric-confirmed" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all cursor-pointer group">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-500 group-hover:text-slate-700 transition-colors">Confirmed</span>
@@ -365,7 +365,7 @@
             <p class="text-[11px] text-slate-400 mt-1 font-medium">Ready for dispatch</p>
           </div>
 
-          <!-- 3. Delivered (Archived) -->
+          
           <div id="card-metric-delivered" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all cursor-pointer group">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-500 group-hover:text-slate-700 transition-colors">Delivered</span>
@@ -378,7 +378,7 @@
             <p class="text-[11px] text-slate-400 mt-1 font-medium">Completed delivery</p>
           </div>
 
-          <!-- 4. Pending -->
+          
           <div id="card-metric-pending" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all cursor-pointer group">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-500 group-hover:text-slate-700 transition-colors">Pending</span>
@@ -391,7 +391,7 @@
             <p class="text-[11px] text-slate-400 mt-1 font-medium">New orders awaiting call</p>
           </div>
 
-          <!-- 5. Cancelled -->
+          
           <div id="card-metric-cancelled" class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card hover:shadow-card-hover transition-all cursor-pointer group">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-500 group-hover:text-slate-700 transition-colors">Cancelled</span>
@@ -404,7 +404,7 @@
             <p class="text-[11px] text-slate-400 mt-1 font-medium">Customer dropped</p>
           </div>
 
-          <!-- 6. Delivery Rate % -->
+          
           <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold text-slate-500">Delivery Rate</span>
@@ -420,13 +420,13 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW TABS: ACTIVE ORDERS vs ARCHIVED ORDERS ==================== -->
+      
       <section class="bg-white rounded-2xl border border-slate-200/90 shadow-card overflow-hidden">
         
-        <!-- Tab Bar: Active vs Archived (Hidden on mobile, uses bottom nav instead) -->
+        
         <div class="hidden md:flex items-center justify-between px-4 pt-3 border-b border-slate-200 bg-slate-50/50">
           <div class="flex items-center gap-2">
-            <!-- Active Orders Tab -->
+            
             <button id="view-tab-active" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 border-blue-600 text-blue-600 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
@@ -435,7 +435,7 @@
               <span id="badge-active-count" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700">0</span>
             </button>
 
-            <!-- Archived Orders Tab -->
+            
             <button id="view-tab-archived" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-colors">
               <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
@@ -445,7 +445,7 @@
             </button>
           </div>
 
-          <!-- Quick Action Buttons: Export & Clear -->
+          
           <div class="flex items-center gap-2 pb-2">
             <button id="btn-export-csv" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition-colors shadow-xs" title="Export as CSV">
               <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -463,7 +463,7 @@
           </div>
         </div>
 
-        <!-- ==================== INTERACTIVE ORDERS TABLE (DESKTOP) ==================== -->
+        
         <div class="hidden md:block table-scroll-container">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -495,15 +495,15 @@
               </tr>
             </thead>
             <tbody id="orders-table-body" class="divide-y divide-slate-100 font-sans">
-              <!-- Rendered dynamically -->
+              
             </tbody>
           </table>
         </div>
 
-        <!-- ==================== MOBILE CARDS FEED (< 768px) ==================== -->
+        
         <div class="block md:hidden p-3 space-y-3">
           <div id="orders-mobile-container" class="space-y-3">
-            <!-- Rendered dynamically with 3-button status action: Confirmed, Delivered, Cancelled -->
+            
           </div>
         </div>
 
@@ -513,11 +513,11 @@
 
   </main>
 
-  <!-- ==================== MODAL: FULL ORDER DETAILS (MATCHING IMAGE 2 BLUEPRINT) ==================== -->
+  
   <div id="modal-order-details" class="modal-backdrop hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
     <div class="relative bg-white rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
       
-      <!-- Modal Header -->
+      
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <div class="flex items-center gap-2">
           <span class="w-3 h-3 rounded-full bg-blue-600"></span>
@@ -535,10 +535,10 @@
         </button>
       </div>
 
-      <!-- Modal Body (Matching Image 2 Checkout Form Exactly!) -->
+      
       <div class="py-4 space-y-3.5 max-h-[75vh] overflow-y-auto pr-1">
         
-        <!-- Row 1: First Name & Last Name (Matching Image 2) -->
+        
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-bold text-slate-800 mb-1 text-xs">First Name</label>
@@ -554,7 +554,7 @@
           </div>
         </div>
 
-        <!-- Row 2: Phone Number (Matching Image 2) -->
+        
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="block font-bold text-slate-800 text-xs">Phone Number</label>
@@ -568,7 +568,7 @@
           </div>
         </div>
 
-        <!-- Row 3: Email (Matching Image 2) -->
+        
         <div>
           <div class="flex items-center justify-between mb-1">
             <label class="block font-bold text-slate-800 text-xs">Email</label>
@@ -579,14 +579,14 @@
           </div>
         </div>
 
-        <!-- SHIPPING ADDRESS CONTAINER (Matching Image 2 exact structure & styling) -->
+        
         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3 mt-1">
           <div class="flex items-center justify-between border-b border-slate-200/80 pb-2">
             <span class="text-xs font-black uppercase tracking-wider text-slate-800">SHIPPING ADDRESS</span>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Morocco</span>
           </div>
 
-          <!-- STREET ADDRESS -->
+          
           <div>
             <label class="block font-bold uppercase tracking-wider text-slate-700 mb-1 text-[11px]">STREET ADDRESS</label>
             <div id="modal-detail-street" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl font-semibold text-slate-900 text-xs shadow-xs select-all">
@@ -594,7 +594,7 @@
             </div>
           </div>
 
-          <!-- APARTMENT, QUARTIER, ETC. (OPTIONAL) -->
+          
           <div>
             <label class="block font-bold uppercase tracking-wider text-slate-700 mb-1 text-[11px]">APARTMENT, QUARTIER, ETC. (OPTIONAL)</label>
             <div id="modal-detail-apartment" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl font-medium text-slate-800 text-xs shadow-xs select-all">
@@ -602,7 +602,7 @@
             </div>
           </div>
 
-          <!-- CITY — VILLE -->
+          
           <div>
             <label class="block font-bold uppercase tracking-wider text-slate-700 mb-1 text-[11px]">CITY — VILLE</label>
             <div id="modal-detail-city" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 text-xs shadow-xs select-all">
@@ -611,15 +611,15 @@
           </div>
         </div>
 
-        <!-- SHOES ORDERED -->
+        
         <div class="pt-1">
           <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Shoes Ordered</h4>
           <div id="modal-detail-items-list" class="space-y-2">
-            <!-- Populated dynamically -->
+            
           </div>
         </div>
 
-        <!-- PAYMENT & TOTAL -->
+        
         <div class="flex items-center justify-between p-3.5 rounded-2xl bg-blue-50/60 border border-blue-200">
           <div>
             <span class="text-[10px] uppercase font-bold text-slate-500">Payment Method</span>
@@ -631,7 +631,7 @@
           </div>
         </div>
 
-        <!-- STATUS CHANGER -->
+        
         <div class="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-3">
           <label for="modal-detail-status-select" class="text-xs font-bold text-slate-800">
             Order Status:
@@ -646,7 +646,7 @@
 
       </div>
 
-      <!-- Modal Footer -->
+      
       <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
         <button class="btn-close-modal px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50" data-modal="modal-order-details">
           Close
@@ -659,10 +659,10 @@
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+  
   <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none *:pointer-events-auto"></div>
 
-  <!-- Scripts -->
+  
   <script src="js/admin-supabase.js?v=2.6"></script>
   <script src="js/admin-dashboard.js?v=2.6"></script>
 </body>

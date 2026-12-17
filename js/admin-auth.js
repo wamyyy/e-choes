@@ -1,9 +1,9 @@
-/**
- * CasaShoes Admin Authentication Service
- * - Backed by Supabase Auth (Postgres & Profiles table)
- * - Server-side verified sessions with RLS enforcement
- * - Zero hardcoded credentials or client-side hash bypasses
- */
+
+
+
+
+
+
 (function(window) {
   'use strict';
 
@@ -12,23 +12,23 @@
   const ROLE_KEY = 'casashoes_admin_role';
 
   const AdminAuth = {
-    /**
-     * Check if user is currently marked authenticated locally (preliminary fast check)
-     */
+    
+
+
     isAuthenticated() {
       return localStorage.getItem(AUTH_KEY) === 'true' || sessionStorage.getItem(AUTH_KEY) === 'true';
     },
 
-    /**
-     * Get currently logged-in username or email
-     */
+    
+
+
     getCurrentUser() {
       return localStorage.getItem(USER_KEY) || sessionStorage.getItem(USER_KEY) || 'Administrator';
     },
 
-    /**
-     * Deep asynchronous session verification with Supabase
-     */
+    
+
+
     async verifyServerSession() {
       if (!window.sbClient) {
         return { authenticated: false, error: 'Database connection not initialized' };
@@ -41,7 +41,7 @@
           return { authenticated: false };
         }
 
-        // Verify user profile role in Supabase
+        
         const { data: profile, error: profErr } = await window.sbClient
           .from('profiles')
           .select('role, full_name')
@@ -70,9 +70,9 @@
       }
     },
 
-    /**
-     * Authenticate with email and password via Supabase Auth
-     */
+    
+
+
     async login(email, password, rememberMe = true) {
       const cleanEmail = (email || '').trim().toLowerCase();
       const cleanPass = password || '';
@@ -102,13 +102,13 @@
           return { success: false, message: 'Sign in failed. No user returned.' };
         }
 
-        // Query profiles table to verify role = 'admin'.
-        // NOTE: we deliberately do NOT attempt to auto-promote the user here
-        // (via RPC or a direct profiles update) — that was a security hole
-        // that let any signed-up visitor grant themselves admin access.
-        // Promotion must only ever be done by the project owner from the
-        // Supabase SQL Editor (SELECT public.promote_user_to_admin('email')),
-        // which now requires the service_role/SQL Editor connection.
+        
+        
+        
+        
+        
+        
+        
         const { data: profile, error: profErr } = await window.sbClient
           .from('profiles')
           .select('role, full_name')
@@ -138,18 +138,18 @@
       }
     },
 
-    // NOTE: registerAdmin() was removed entirely. Admin accounts are created
-    // and promoted exclusively from the Supabase SQL Editor by the site
-    // owner — there is no self-serve "become an admin" path in this file or
-    // on admin-login.html anymore. This is the client-side half of closing
-    // the self-promotion security hole (see supabase-schema.sql for the
-    // database-side half: REVOKE on promote_user_to_admin(), the
-    // prevent_role_self_escalation trigger, and handle_new_user() hardcoding
-    // role='customer' on every signup).
+    
+    
+    
+    
+    
+    
+    
+    
 
-    /**
-     * Clear all local authentication credentials
-     */
+    
+
+
     clearLocalSession() {
       localStorage.removeItem(AUTH_KEY);
       localStorage.removeItem(USER_KEY);
@@ -159,9 +159,9 @@
       sessionStorage.removeItem(ROLE_KEY);
     },
 
-    /**
-     * Logout from Supabase and redirect
-     */
+    
+
+
     async logout() {
       if (window.sbClient) {
         try {
@@ -172,9 +172,9 @@
       window.location.replace('admin-login.html');
     },
 
-    /**
-     * Protected route guard for admin.html
-     */
+    
+
+
     async requireAuth() {
       const res = await this.verifyServerSession();
       if (!res.authenticated) {

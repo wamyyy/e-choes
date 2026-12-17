@@ -1,13 +1,13 @@
-/* =====================================================
-   CasaShoes — PWA Install & Service Worker Registration
-   ===================================================== */
+
+
+
 
 (function () {
   'use strict';
 
-  /* ===================================================
-     SERVICE WORKER REGISTRATION
-     =================================================== */
+  
+
+
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
 
@@ -19,13 +19,13 @@
     });
   }
 
-  /* ===================================================
-     HELPERS
-     =================================================== */
+  
+
+
   function isIos() {
     const ua = window.navigator.userAgent;
     const iOSDevice = /iPad|iPhone|iPod/.test(ua);
-    // iPadOS 13+ reports as "MacIntel" but has touch support
+    
     const iPadOS13Up = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
     return iOSDevice || iPadOS13Up;
   }
@@ -33,13 +33,13 @@
   function isInStandaloneMode() {
     return (
       window.matchMedia('(display-mode: standalone)').matches ||
-      window.navigator.standalone === true // iOS Safari flag
+      window.navigator.standalone === true 
     );
   }
 
-  /* ===================================================
-     INSTALL FLOW (Android / Desktop Chrome, Edge, etc.)
-     =================================================== */
+  
+
+
   function initPwaInstall() {
     const row       = document.getElementById('pwa-install-row');
     const installBtn = document.getElementById('pwa-install-btn');
@@ -49,7 +49,7 @@
 
     if (!row || !installBtn) return;
 
-    // Already installed / running standalone — nothing to offer.
+    
     if (isInStandaloneMode()) return;
 
     let deferredPrompt = null;
@@ -71,18 +71,18 @@
     });
 
     if (isIos()) {
-      // iOS: no beforeinstallprompt support — show the row immediately,
-      // tapping it opens manual "Add to Home Screen" instructions.
+      
+      
       row.hidden = false;
       installBtn.addEventListener('click', openIosSheet);
       return;
     }
 
-    // Chromium-based browsers (Android Chrome, desktop Chrome/Edge, etc.)
+    
     window.addEventListener('beforeinstallprompt', (event) => {
       event.preventDefault();
       deferredPrompt = event;
-      row.hidden = false; // only reveal the button once install is actually possible
+      row.hidden = false; 
     });
 
     installBtn.addEventListener('click', async () => {
@@ -94,7 +94,7 @@
       row.hidden = true;
     });
 
-    // Browser fired this once the user actually installed the app
+    
     window.addEventListener('appinstalled', () => {
       row.hidden = true;
       deferredPrompt = null;
@@ -102,9 +102,9 @@
     });
   }
 
-  /* ===================================================
-     INIT
-     =================================================== */
+  
+
+
   registerServiceWorker();
   document.addEventListener('DOMContentLoaded', initPwaInstall);
 })();

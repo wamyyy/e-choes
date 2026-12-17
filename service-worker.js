@@ -1,13 +1,13 @@
-/* =====================================================
-   CasaShoes — Service Worker
-   Provides installability + a light offline app-shell cache.
-   Bump CACHE_VERSION whenever you deploy new CSS/JS/HTML
-   so old caches are cleared out automatically.
-   ===================================================== */
+
+
+
+
+
+
 
 const CACHE_VERSION = 'casashoes-v6';
 const IMAGE_CACHE = 'casashoes-images-v4';
-const MAX_IMAGE_ENTRIES = 150; // caps runtime image cache growth
+const MAX_IMAGE_ENTRIES = 150; 
 
 const APP_SHELL = [
   './',
@@ -26,7 +26,7 @@ const APP_SHELL = [
   './images/icons/apple-touch-icon.png'
 ];
 
-// --- Install: pre-cache the app shell ---
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_VERSION)
@@ -35,7 +35,7 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// --- Activate: clear out old cache versions ---
+
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -48,7 +48,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Trim the image cache down to MAX_IMAGE_ENTRIES (drops oldest entries first)
+
 async function trimImageCache() {
   const cache = await caches.open(IMAGE_CACHE);
   const keys = await cache.keys();
@@ -64,23 +64,23 @@ function isImageRequest(request) {
 }
 
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests, let everything else (POST, etc.) pass through
+  
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  // NEVER intercept or cache admin pages, admin scripts, or Supabase APIs
+  
   if (
     url.pathname.includes('admin') ||
     url.pathname.includes('supabase') ||
     url.hostname.includes('supabase.co') ||
     url.search.includes('v=')
   ) {
-    return; // Pass through directly to network
+    return; 
   }
 
-  // Images get their own cache-first strategy with a size cap, so the
-  // three formats (avif/webp/original) per photo don't grow the app-shell
-  // cache unbounded.
+  
+  
+  
   if (isImageRequest(event.request)) {
     event.respondWith(
       caches.open(IMAGE_CACHE).then(async (cache) => {
@@ -95,7 +95,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         } catch (err) {
-          return cached; // undefined -> browser shows its own offline image icon
+          return cached; 
         }
       })
     );
@@ -108,7 +108,7 @@ self.addEventListener('fetch', (event) => {
 
       return fetch(event.request)
         .then((response) => {
-          // Don't cache non-OK or cross-origin opaque responses
+          
           if (!response || response.status !== 200 || response.type === 'opaque') {
             return response;
           }
@@ -119,7 +119,7 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => {
-          // Offline fallback: if it's a navigation request, serve the cached shell
+          
           if (event.request.mode === 'navigate') {
             return caches.match('./index.html');
           }

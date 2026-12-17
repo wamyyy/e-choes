@@ -1,14 +1,14 @@
-/**
- * CasaShoes (Elwamy) - Supabase Client Initialization
- * Connects the storefront, customer account, and admin panel to Supabase backend.
- */
+
+
+
+
 (function (window) {
   'use strict';
 
   const SUPABASE_URL = 'https://aagwbecelhmdwmwsulzf.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFhZ3diZWNlbGhtZHdtd3N1bHpmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MDcwMzEsImV4cCI6MjEwNDk4MzAzMX0.TdDThHk9WuOtgWSN5CvOlA5ToPGxz1cxcAk-SvcBs1s';
 
-  // Expose global constants for backward-compatibility
+  
   window.CASASHOES_SUPABASE_URL = SUPABASE_URL;
   window.CASASHOES_SUPABASE_KEY = SUPABASE_ANON_KEY;
 
@@ -31,11 +31,11 @@
     console.warn('[Supabase] SDK (@supabase/supabase-js) not found on window. Ensure script is included.');
   }
 
-  // Export globally
+  
   window.sbClient = client;
   window.supabaseClient = client;
 
-  // Helper utility functions
+  
   window.SupabaseHelper = {
     client,
     isAvailable() {

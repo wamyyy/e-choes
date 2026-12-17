@@ -1,10 +1,10 @@
-/* =====================================================
-   CasaShoes Admin — Orders Dashboard Controller
-   - 3-button status action: Confirmed, Delivered, Cancelled
-   - "View Full Details" modal matching Image 2 checkout form exactly
-   - Active Orders vs Archived (Delivered) workflow
-   - Real customer data persistence
-   ===================================================== */
+
+
+
+
+
+
+
 
 (function () {
   'use strict';
@@ -13,9 +13,9 @@
     orders: [],
     filteredOrders: [],
     selectedOrderIds: new Set(),
-    viewMode: 'active', // 'active' | 'archived'
+    viewMode: 'active', 
     searchQuery: '',
-    statusFilter: 'Pending', // Pending is the DEFAULT view as requested
+    statusFilter: 'Pending', 
     sort: {
       field: 'created_at',
       direction: 'desc'
@@ -28,13 +28,13 @@
 
   const $ = (id) => document.getElementById(id);
 
-  // Store WhatsApp Contact Number for support footer
+  
   const STORE_WHATSAPP_NUMBER = '0770220925';
 
-  /**
-   * Sanitizes customer's phone number to retain only digits
-   * Automatically formats Moroccan mobile numbers (06... / 07... -> 2126... / 2127...)
-   */
+  
+
+
+
   function sanitizePhoneNumber(phone) {
     if (!phone) return '';
     let cleaned = String(phone).replace(/[^0-9]/g, '');
@@ -44,25 +44,25 @@
     return cleaned;
   }
 
-  /**
-   * Generates a fully encoded WhatsApp confirmation URL with exact Arabic message template
-   * @param {Object} orderData - Order details object
-   * @returns {string} Fully encoded WhatsApp URL (https://wa.me/...)
-   */
+  
+
+
+
+
   function generateWhatsAppUrl(orderData) {
     if (!orderData) return 'https://wa.me/';
 
     const cleanPhone = sanitizePhoneNumber(orderData.client_phone || orderData.phone);
     const customerName = (orderData.client_name || `${orderData.firstname || ''} ${orderData.lastname || ''}`).trim() || 'الزبون المحترم';
-    // order_number is sometimes already stored with a leading "#" (see
-    // checkout.js: order_number: '#' + numericId). Strip any leading #
-    // here so the template below can safely add exactly ONE # itself,
-    // instead of producing a literal "##" in the message text.
+    
+    
+    
+    
     const rawOrderNumber = orderData.order_number || orderData.id || '';
     const orderNumber = String(rawOrderNumber).replace(/^#+/, '');
     const totalAmount = Number(orderData.total_amount || 0).toFixed(2);
 
-    // Format products / items list
+    
     let itemsText = '';
     if (Array.isArray(orderData.items) && orderData.items.length > 0) {
       itemsText = orderData.items.map(item => {
@@ -76,7 +76,7 @@
       itemsText = `• المنتج: CasaShoes Premium Selection (المقاس: 42 | اللون: الأصلي | العدد: 1)`;
     }
 
-    // Format customer shipping address
+    
     const addressParts = [
       orderData.client_street || orderData.street,
       orderData.client_apartment || orderData.apartment,
@@ -85,7 +85,7 @@
     const customerAddress = addressParts.join('، ') || orderData.client_address || orderData.city || 'الدار البيضاء';
     const rawPhone = orderData.client_phone || orderData.phone || '';
 
-    // Exact Arabic Message Template requested
+    
     const message = `مرحباً ${customerName}، تم استلام طلبك رقم #${orderNumber} بنجاح وجاري تحضيره للشحن:
 
 ${itemsText}
@@ -97,7 +97,7 @@ ${itemsText}
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
   }
 
-  // Expose globally for modular usage
+  
   window.generateWhatsAppUrl = generateWhatsAppUrl;
   window.sanitizePhoneNumber = sanitizePhoneNumber;
 
@@ -136,14 +136,14 @@ ${itemsText}
     setupStaticEventListeners();
     await loadOrders();
     updateConnectionIndicator();
-    // Highlight the Pending metric card since it is the default filter
+    
     const pendingCard = $('card-metric-pending');
     if (pendingCard) {
       pendingCard.classList.add('ring-2', 'ring-amber-400', 'ring-offset-1');
     }
   }
 
-  // --- Real-Time Audio & Desktop Notifications ---
+  
   function setupSoundNotificationToggle() {
     const btn = $('btn-sound-toggle');
     if (!btn) return;
@@ -196,7 +196,7 @@ ${itemsText}
     }
   }
 
-  // --- Real-Time Listener Subscriber ---
+  
   function setupSubscribers() {
     if (!window.AdminDataService) return;
 
@@ -209,7 +209,7 @@ ${itemsText}
           state.orders.unshift(newOrder);
         }
 
-        // Show active tab so admin sees the new order right away
+        
         state.viewMode = 'active';
         updateTabButtonsUI();
 
@@ -255,7 +255,7 @@ ${itemsText}
     text.textContent = 'Real-Time Active';
   }
 
-  // --- Load Orders ---
+  
   async function loadOrders(resetPage = true) {
     if (!window.AdminDataService) return;
     state.orders = await window.AdminDataService.getOrders();
@@ -263,18 +263,18 @@ ${itemsText}
     updateMetrics();
   }
 
-  // --- Filtering: Active vs Archived Orders ---
+  
   function applyFiltersAndSort(resetPage = true) {
     let result = [...state.orders];
 
-    // 1. View Mode: Active vs Archived
+    
     if (state.viewMode === 'active') {
       result = result.filter(o => o.status !== 'Delivered');
     } else if (state.viewMode === 'archived') {
       result = result.filter(o => o.status === 'Delivered');
     }
 
-    // 2. Search Query Filter
+    
     const q = state.searchQuery.trim().toLowerCase();
     if (q) {
       result = result.filter(order => {
@@ -287,12 +287,12 @@ ${itemsText}
       });
     }
 
-    // 3. Status Filter (from top metric cards)
+    
     if (state.statusFilter !== 'all') {
       result = result.filter(o => o.status === state.statusFilter);
     }
 
-    // 4. Sorting
+    
     result.sort((a, b) => {
       let valA = a[state.sort.field];
       let valB = b[state.sort.field];
@@ -340,7 +340,7 @@ ${itemsText}
     if (bArchivedM) bArchivedM.textContent = archivedCount;
   }
 
-  // --- Metrics ---
+  
   function updateMetrics() {
     const orders = state.orders;
     const total = orders.length;
@@ -359,7 +359,7 @@ ${itemsText}
     if ($('metric-delivery-rate')) $('metric-delivery-rate').textContent = `${rate}%`;
   }
 
-  // --- Render Table (Desktop) ---
+  
   function renderTable() {
     const tbody = $('orders-table-body');
     if (!tbody) return;
@@ -385,7 +385,7 @@ ${itemsText}
                   ? 'Orders marked as "Delivered" will be archived here to keep the active dashboard clean.' 
                   : 'Place an order on the storefront to see it here live!'}
               </p>
-              <a href="https://casachoes.vercel.app/" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs">
+              <a href="https://casashoes.store/" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs">
                 Open Storefront & Order &rarr;
               </a>
             </div>
@@ -412,7 +412,7 @@ ${itemsText}
 
       return `
         <tr class="hover:bg-slate-50/80 transition-colors border-b border-slate-100 ${isSelected ? 'bg-blue-50/40' : ''}" data-order-id="${order.id}">
-          <!-- 1. Selection & ID -->
+          
           <td class="py-3.5 px-4">
             <div class="flex items-center gap-2.5">
               <input type="checkbox" class="order-select-checkbox w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer" data-id="${order.id}" ${isSelected ? 'checked' : ''}>
@@ -420,12 +420,12 @@ ${itemsText}
             </div>
           </td>
 
-          <!-- 2. Date -->
+          
           <td class="py-3.5 px-4 text-xs font-medium text-slate-600 whitespace-nowrap">
             ${order.date_display || order.created_at}
           </td>
 
-          <!-- 3. Customer Info (Full Name & Gmail) -->
+          
           <td class="py-3.5 px-4">
             <div class="flex flex-col">
               <span class="text-xs font-bold text-slate-900">${escapeHtml(fullName)}</span>
@@ -433,7 +433,7 @@ ${itemsText}
             </div>
           </td>
 
-          <!-- 4. Phone & City -->
+          
           <td class="py-3.5 px-4">
             <div class="flex flex-col">
               <a href="tel:${order.client_phone}" class="text-xs font-bold text-slate-800 hover:text-blue-600 hover:underline">
@@ -443,12 +443,12 @@ ${itemsText}
             </div>
           </td>
 
-          <!-- 5. Total -->
+          
           <td class="py-3.5 px-4 text-xs font-bold text-slate-900 font-mono">
             ${order.total_amount ? Number(order.total_amount).toFixed(2) + ' DH' : '0.00 DH'}
           </td>
 
-          <!-- 6. Status Badge -->
+          
           <td class="py-3.5 px-4">
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${statusConfig.bg}">
               <span class="w-1.5 h-1.5 rounded-full ${statusConfig.dot}"></span>
@@ -456,11 +456,11 @@ ${itemsText}
             </span>
           </td>
 
-          <!-- 7. Actions: 3 Status Buttons + Details Button -->
+          
           <td class="py-3.5 px-4 text-right">
             <div class="flex items-center justify-end gap-1.5">
               
-              <!-- Status Action: Confirm -->
+              
               <button 
                 class="btn-status-action px-2 py-1 rounded-lg text-xs font-bold transition-all ${
                   isConfirmed 
@@ -474,7 +474,7 @@ ${itemsText}
                 ✓
               </button>
 
-              <!-- Status Action: Deliver -->
+              
               <button 
                 class="btn-status-action px-2 py-1 rounded-lg text-xs font-bold transition-all ${
                   isDelivered 
@@ -488,7 +488,7 @@ ${itemsText}
                 🚚
               </button>
 
-              <!-- Status Action: Cancel -->
+              
               <button 
                 class="btn-status-action px-2 py-1 rounded-lg text-xs font-bold transition-all ${
                   isCancelled 
@@ -502,7 +502,7 @@ ${itemsText}
                 ✕
               </button>
 
-              <!-- View Details Button -->
+              
               <button class="btn-view-details ml-1 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-xs" data-id="${order.id}">
                 Details
               </button>
@@ -516,7 +516,7 @@ ${itemsText}
     updateSelectAllCheckboxState();
   }
 
-  // --- Render Mobile Cards (< 768px): REDESIGNED 3-BUTTON STATUS + FULL DETAILS ---
+  
   function renderMobileCards() {
     const container = $('orders-mobile-container');
     if (!container) return;
@@ -549,7 +549,7 @@ ${itemsText}
       return `
         <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-card flex flex-col gap-3 transition-all" data-order-id="${order.id}">
           
-          <!-- Header Line: ID, Date, Amount -->
+          
           <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
             <div class="flex items-center gap-1.5">
               <span class="font-bold text-sm font-mono text-slate-900">${order.order_number || '#' + order.id}</span>
@@ -560,7 +560,7 @@ ${itemsText}
             </div>
           </div>
 
-          <!-- Customer Identity -->
+          
           <div>
             <h4 class="font-bold text-slate-900 text-sm leading-snug">${escapeHtml(fullName)}</h4>
             <div class="flex flex-wrap items-center gap-2 mt-1 text-xs">
@@ -570,7 +570,7 @@ ${itemsText}
             </div>
           </div>
 
-          <!-- Phone Actions: Call & WhatsApp -->
+          
           <div class="grid grid-cols-2 gap-2">
             <a href="tel:${order.client_phone}" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800 hover:bg-slate-100 transition-colors">
               <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -586,16 +586,16 @@ ${itemsText}
             </a>
           </div>
 
-          <!-- REDESIGNED 3-BUTTON STATUS ACTION AREA -->
+          
           <div class="space-y-1.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Order Status:</span>
               <span class="text-[11px] font-bold ${statusColorClass}">Current: ${order.status}</span>
             </div>
 
-            <!-- 3 Clean Dedicated Status Buttons in 3 Columns -->
+            
             <div class="grid grid-cols-3 gap-1.5">
-              <!-- 1. Confirmed -->
+              
               <button 
                 class="btn-status-action flex items-center justify-center gap-1 py-2.5 px-2 rounded-xl text-xs font-bold transition-all shadow-xs ${
                   isConfirmed 
@@ -608,7 +608,7 @@ ${itemsText}
                 <span>✓ Confirmed</span>
               </button>
 
-              <!-- 2. Delivered (Moves to Archive) -->
+              
               <button 
                 class="btn-status-action flex items-center justify-center gap-1 py-2.5 px-2 rounded-xl text-xs font-bold transition-all shadow-xs ${
                   isDelivered 
@@ -621,7 +621,7 @@ ${itemsText}
                 <span>🚚 Delivered</span>
               </button>
 
-              <!-- 3. Cancelled -->
+              
               <button 
                 class="btn-status-action flex items-center justify-center gap-1 py-2.5 px-2 rounded-xl text-xs font-bold transition-all shadow-xs ${
                   isCancelled 
@@ -636,7 +636,7 @@ ${itemsText}
             </div>
           </div>
 
-          <!-- FULL-WIDTH VIEW FULL DETAILS BUTTON (100% WORKING) -->
+          
           <button 
             class="btn-view-details w-full py-3 px-4 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-sm"
             data-id="${order.id}"
@@ -653,7 +653,7 @@ ${itemsText}
     }).join('');
   }
 
-  // --- Pagination ---
+  
   function renderPagination() {
     const totalItems = state.filteredOrders.length;
     const totalPages = Math.ceil(totalItems / state.pagination.pageSize) || 1;
@@ -694,7 +694,7 @@ ${itemsText}
     }
   }
 
-  // --- ORDER DETAILS MODAL (MATCHING IMAGE 2 EXACT CHECKOUT FORM) ---
+  
   function openOrderDetailsModal(orderId) {
     const order = state.orders.find(o => String(o.id) === String(orderId) || o.order_number === orderId);
     if (!order) {
@@ -702,7 +702,7 @@ ${itemsText}
       return;
     }
 
-    // Extract first & last name
+    
     let fn = order.firstname || '';
     let ln = order.lastname || '';
     if (!fn && !ln && order.client_name) {
@@ -711,17 +711,17 @@ ${itemsText}
       ln = parts.slice(1).join(' ') || '';
     }
 
-    // Header values
+    
     if ($('modal-detail-order-number')) $('modal-detail-order-number').textContent = order.order_number || '#' + order.id;
     if ($('modal-detail-date')) $('modal-detail-date').textContent = order.date_display || order.created_at;
 
-    // Field 1: First Name (Matching Image 2)
+    
     if ($('modal-detail-firstname')) $('modal-detail-firstname').textContent = fn || 'Not specified';
 
-    // Field 2: Last Name (Matching Image 2)
+    
     if ($('modal-detail-lastname')) $('modal-detail-lastname').textContent = ln || 'Not specified';
 
-    // Field 3: Phone Number (Matching Image 2)
+    
     const phone = order.client_phone || order.phone || '-';
     if ($('modal-detail-phone')) $('modal-detail-phone').textContent = phone;
     if ($('modal-detail-phone-call')) $('modal-detail-phone-call').href = `tel:${phone}`;
@@ -729,28 +729,28 @@ ${itemsText}
       $('modal-detail-whatsapp').href = generateWhatsAppUrl(order);
     }
 
-    // Field 4: Email (Matching Image 2)
+    
     const email = order.client_email || order.email || 'Not specified';
     if ($('modal-detail-email')) $('modal-detail-email').textContent = email;
 
-    // SHIPPING ADDRESS FIELDS (Matching Image 2 exactly)
-    // Field 5: Street Address
+    
+    
     const street = order.client_street || order.street || order.client_address || 'Not specified';
     if ($('modal-detail-street')) $('modal-detail-street').textContent = street;
 
-    // Field 6: Apartment, Quartier, etc. (Optional)
+    
     const apt = order.client_apartment || order.apartment || 'None (or not specified)';
     if ($('modal-detail-apartment')) $('modal-detail-apartment').textContent = apt;
 
-    // Field 7: City — Ville
+    
     const city = order.client_city || order.city || 'Casablanca';
     if ($('modal-detail-city')) $('modal-detail-city').textContent = city;
 
-    // Field 8: Total Amount
+    
     if ($('modal-detail-total')) $('modal-detail-total').textContent = `${Number(order.total_amount || 0).toFixed(2)} DH`;
     if ($('modal-detail-status-select')) $('modal-detail-status-select').value = order.status;
 
-    // Field 9: Shoes / Items List
+    
     const itemsList = $('modal-detail-items-list');
     if (itemsList) {
       const items = order.items && order.items.length ? order.items : [
@@ -780,7 +780,7 @@ ${itemsText}
       `).join('');
     }
 
-    // Save Status Button in Modal
+    
     const saveStatusBtn = $('btn-modal-save-status');
     if (saveStatusBtn) {
       saveStatusBtn.onclick = async () => {
@@ -797,7 +797,7 @@ ${itemsText}
       };
     }
 
-    // Copy Email button
+    
     const copyEmailBtn = $('btn-copy-email');
     if (copyEmailBtn) {
       copyEmailBtn.onclick = () => {
@@ -828,10 +828,10 @@ ${itemsText}
     }
   }
 
-  // --- GLOBAL DELEGATED CLICK LISTENERS (100% Guarantee of working) ---
+  
   function setupGlobalDelegatedListeners() {
     document.addEventListener('click', async (e) => {
-      // 1. "View Full Details" button click
+      
       const viewBtn = e.target.closest('.btn-view-details');
       if (viewBtn) {
         e.preventDefault();
@@ -841,7 +841,7 @@ ${itemsText}
         return;
       }
 
-      // 2. Status Action Buttons (Confirmed, Delivered, Cancelled)
+      
       const statusBtn = e.target.closest('.btn-status-action');
       if (statusBtn) {
         e.preventDefault();
@@ -860,7 +860,7 @@ ${itemsText}
         return;
       }
 
-      // 3. Close Modal Buttons
+      
       const closeBtn = e.target.closest('.btn-close-modal');
       if (closeBtn) {
         e.preventDefault();
@@ -869,7 +869,7 @@ ${itemsText}
         return;
       }
 
-      // 4. Modal Backdrop click
+      
       if (e.target.classList.contains('modal-backdrop')) {
         e.target.classList.add('hidden');
         document.body.classList.remove('overflow-hidden');
@@ -877,9 +877,9 @@ ${itemsText}
     });
   }
 
-  // --- Static Event Listeners ---
+  
   function setupStaticEventListeners() {
-    // Search Bar
+    
     const searchInput = $('global-search-input');
     if (searchInput) {
       let debounce = null;
@@ -892,7 +892,7 @@ ${itemsText}
       });
     }
 
-    // Logout Button
+    
     $('btn-admin-logout')?.addEventListener('click', (e) => {
       e.preventDefault();
       if (window.AdminAuth) {
@@ -904,7 +904,7 @@ ${itemsText}
       }
     });
 
-    // View Tab Switchers
+    
     $('view-tab-active')?.addEventListener('click', () => {
       state.viewMode = 'active';
       state.statusFilter = 'all';
@@ -935,7 +935,7 @@ ${itemsText}
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Helper: visually highlight the currently-active metric card
+    
     const METRIC_CARD_IDS = ['card-metric-total','card-metric-confirmed','card-metric-delivered','card-metric-pending','card-metric-cancelled'];
     function setActiveMetricCard(activeId) {
       METRIC_CARD_IDS.forEach(id => {
@@ -952,7 +952,7 @@ ${itemsText}
       else activeEl.classList.add('ring-2','ring-blue-400','ring-offset-1');
     }
 
-    // Metric cards filtering
+    
     $('card-metric-total')?.addEventListener('click', () => {
       state.statusFilter = 'all';
       setActiveMetricCard('card-metric-total');
@@ -991,7 +991,7 @@ ${itemsText}
       applyFiltersAndSort();
     });
 
-    // Export & Clear
+    
     $('btn-export-csv')?.addEventListener('click', exportOrdersToCSV);
     $('btn-clear-all-orders')?.addEventListener('click', () => {
       if (confirm('Clear all orders to start fresh with real incoming orders?')) {
@@ -1000,7 +1000,7 @@ ${itemsText}
       }
     });
 
-    // Sorting Headers
+    
     document.querySelectorAll('[data-sort]').forEach(th => {
       th.addEventListener('click', () => {
         const field = th.dataset.sort;
@@ -1014,7 +1014,7 @@ ${itemsText}
       });
     });
 
-    // Pagination
+    
     $('pagination-prev')?.addEventListener('click', () => {
       if (state.pagination.currentPage > 1) {
         state.pagination.currentPage--;

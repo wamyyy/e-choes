@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>EL WAMY — Admin Sign In</title>
 
-  <!-- PWA & Mobile Meta Tags -->
+  
   <link rel="manifest" href="admin-manifest.json">
   <meta name="theme-color" content="#2563EB">
   <link rel="apple-touch-icon" href="images/elwamy-logo.jpg">
   <link rel="icon" type="image/jpeg" href="images/elwamy-logo.jpg">
 
-  <!-- Google Fonts: Inter & Outfit -->
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN -->
+  
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -46,11 +46,11 @@
     .shake-anim { animation: shake 0.4s ease-in-out; }
   </style>
 
-  <!-- Supabase JS Client v2 & Configuration -->
+  
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-client.js"></script>
 
-  <!-- Early Auth Guard: Verify session with Supabase server -->
+  
   <script src="js/admin-auth.js"></script>
   <script>
     if (window.AdminAuth && window.AdminAuth.isAuthenticated()) {
@@ -64,7 +64,7 @@
 </head>
 <body class="min-h-full font-sans text-slate-800 antialiased flex flex-col justify-center items-center p-4 sm:p-6 bg-[#F8FAFC]">
 
-  <!-- Background decorative glows -->
+  
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
     <div class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-blue-500/10 blur-3xl"></div>
     <div class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full bg-indigo-500/10 blur-3xl"></div>
@@ -72,10 +72,10 @@
 
   <main class="relative z-10 w-full max-w-md">
 
-    <!-- Card Container -->
+    
     <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80">
       
-      <!-- Logo & Header -->
+      
       <div class="text-center mb-6">
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl overflow-hidden shadow-lg shadow-blue-500/20 mb-3 hover:scale-105 transition-transform">
           <img src="images/elwamy-logo.jpg" alt="EL WAMY" class="w-full h-full object-cover">
@@ -86,14 +86,14 @@
         <p class="text-xs text-slate-500 mt-1 font-medium">Store Operations & Admin Dashboard</p>
       </div>
 
-      <!-- Sign In -->
+      
       <div class="mb-5">
         <div class="w-full py-2 text-center text-xs font-bold rounded-xl bg-white text-blue-600">
           Sign In
         </div>
       </div>
 
-      <!-- Alert Messages -->
+      
       <div id="login-error-alert" class="hidden mb-4 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
         <svg class="w-4 h-4 text-rose-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -108,10 +108,10 @@
         <span id="login-success-text">Success.</span>
       </div>
 
-      <!-- Auth Form -->
+      
       <form id="admin-login-form" class="space-y-4" autocomplete="on">
 
-        <!-- Email Field -->
+        
         <div>
           <label for="admin-email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             Admin Email
@@ -134,7 +134,7 @@
           </div>
         </div>
 
-        <!-- Password Field -->
+        
         <div>
           <label for="admin-password" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
             Password
@@ -170,7 +170,7 @@
           </div>
         </div>
 
-        <!-- Remember Me Checkbox -->
+        
         <div id="row-remember" class="flex items-center justify-between pt-1">
           <label class="flex items-center gap-2 cursor-pointer select-none">
             <input 
@@ -183,7 +183,7 @@
           </label>
         </div>
 
-        <!-- Submit Button -->
+        
         <div class="pt-2">
           <button 
             type="submit" 
@@ -200,9 +200,9 @@
 
       </form>
 
-      <!-- Bottom Links -->
+      
       <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
-        <a href="https://casachoes.vercel.app/" class="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-semibold hover:underline">
+        <a href="https://casashoes.store/" class="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 font-semibold hover:underline">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
           </svg>
@@ -233,7 +233,7 @@
       const successAlert = document.getElementById('login-success-alert');
       const successText = document.getElementById('login-success-text');
 
-      // 1. Password Visibility Toggle
+      
       let isPassVisible = false;
       togglePassBtn.addEventListener('click', () => {
         isPassVisible = !isPassVisible;
@@ -247,10 +247,10 @@
         }
       });
 
-      // 2. Form Submission — sign in only. Admin accounts are created and
-      // promoted exclusively from the Supabase SQL Editor by the site owner
-      // (SELECT public.promote_user_to_admin('email');) — there is
-      // intentionally no self-serve "Register Admin" option on this page.
+      
+      
+      
+      
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         hideAlerts();
