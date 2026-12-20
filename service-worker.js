@@ -5,21 +5,17 @@
 
 
 
-const CACHE_VERSION = 'casashoes-v6';
+const CACHE_VERSION = 'casashoes-v25';
 const IMAGE_CACHE = 'casashoes-images-v4';
 const MAX_IMAGE_ENTRIES = 150; 
 
 const APP_SHELL = [
   './',
   './index.html',
-  './css/style.css',
-  './js/main.js',
-  './js/cart.js',
-  './js/checkout.js',
-  './js/products.js',
-  './js/image-manifest.js',
-  './js/image-optim.js',
-  './js/dark-photos.js',
+  './css/app.min.ddb3b55b2442.css',
+  './css/deferred.min.c5a9eab8814c.css',
+  './js/app.min.b0e8f6a93d7c.js',
+  './fonts/outfit-latin.woff2',
   './manifest.json',
   './images/icons/icon-192.png',
   './images/icons/icon-512.png',
@@ -72,8 +68,7 @@ self.addEventListener('fetch', (event) => {
   if (
     url.pathname.includes('admin') ||
     url.pathname.includes('supabase') ||
-    url.hostname.includes('supabase.co') ||
-    url.search.includes('v=')
+    url.hostname.includes('supabase.co')
   ) {
     return; 
   }
